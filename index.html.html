@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAmeat Shop — Daging Segar, Paket BBQ &amp; Qurban | Jabodetabek &amp; Pulau Jawa</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              50: '#FBF1F1',
+              100: '#F6DFDF',
+              200: '#EABDBD',
+              600: '#B51A20',
+              700: '#9B1419',
+              800: '#7B0E12',
+              900: '#5A090C',
+            },
+            cream: {
+              50: '#FFFFFF',
+              100: '#F8F5EE',
+              200: '#F1ECE1',
+              300: '#E2D8C7',
+              400: '#D4C7B0',
+            },
+            obsidian: {
+              700: '#2A3137',
+              800: '#1C2023',
+              900: '#121619',
+              950: '#0A0D0F',
+            },
+            gold: {
+              50: '#FDF8EB',
+              100: '#F8EAC4',
+              500: '#D49622',
+              600: '#B87E15',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F5EE;
+      color: #121619;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter { animation: pageIn 0.2s ease-out; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: toastIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-700 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- REUSABLE EXACT DAMEAT SHOP SVG LOGO                                   -->
+  <!-- ===================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="dameat-logo" viewBox="0 0 200 200">
+        <!-- Outer Warm Cream Circle -->
+        <circle cx="100" cy="100" r="98" fill="#F8F5EE" />
+        <!-- Double Crimson Rings -->
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#9B1419" stroke-width="4" />
+        <circle cx="100" cy="100" r="85" fill="none" stroke="#9B1419" stroke-width="1.8" />
+        <!-- Inner Filled Crimson Circle -->
+        <circle cx="100" cy="100" r="81" fill="#9B1419" />
+        <clipPath id="dm-inner-clip">
+          <circle cx="100" cy="100" r="81" />
+        </clipPath>
+        <g clip-path="url(#dm-inner-clip)">
+          <!-- Bold Geometric White Monogram "DA" -->
+          <path d="M56 105 L56 62 C56 36 82 24 104 24 C132 24 148 44 148 70 C148 92 132 106 108 106 L86 106"
+                fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="butt" stroke-linejoin="round" />
+          <path d="M84 106 L111 45 L136 106"
+                fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter" />
+          <path d="M98 83 L123 83" stroke="#FFFFFF" stroke-width="9" stroke-linecap="butt" />
+          <!-- White Cleaver Silhouette -->
+          <g transform="translate(0, 2)">
+            <rect x="52" y="114" width="28" height="7" rx="3.5" fill="#FFFFFF" />
+            <path d="M78 114 L148 114 C144 126 128 131 106 131 C90 131 82 126 78 121 Z" fill="#FFFFFF" />
+          </g>
+          <!-- Warm Cream Bottom Band -->
+          <rect x="0" y="138" width="200" height="65" fill="#F8F5EE" />
+          <line x1="0" y1="138" x2="200" y2="138" stroke="#9B1419" stroke-width="2" />
+          <!-- Thin Horizontal Line above MEAT -->
+          <line x1="94" y1="145" x2="156" y2="145" stroke="#9B1419" stroke-width="1.6" />
+          <text x="43" y="169" fill="#9B1419" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="29" letter-spacing="-1">DA</text>
+          <text x="93" y="169" fill="#9B1419" font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="25" letter-spacing="1.2">MEAT</text>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- TOP PROMO STRIP                                                       -->
+  <!-- ===================================================================== -->
+  <div class="bg-obsidian-900 text-gold-100 text-[10px] sm:text-xs font-semibold text-center px-3 py-1.5 tracking-wide">
+    Pengiriman Dingin (Cold-Chain) Menjangkau Jabodetabek &amp; Pulau Jawa &bull; QRIS MDR 0% s.d. Rp500.000 &bull; Patungan BBQ Tanpa Biaya Tambahan
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MINIMALIST HEADER                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
+        <!-- Left: Hamburger ☰ + Brand -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button onclick="openDrawer()" aria-label="Buka Menu" class="p-2 rounded-xl text-obsidian-900 hover:bg-crimson-50 hover:text-crimson-700 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <button onclick="navigate('#/beranda')" class="flex items-center gap-2.5 text-left group">
+            <svg class="w-9 h-9 sm:w-10 sm:h-10 drop-shadow-sm group-hover:scale-105 transition-transform"><use href="#dameat-logo" /></svg>
+            <div class="leading-tight">
+              <div class="font-extrabold text-sm sm:text-base tracking-tight text-obsidian-900">DAmeat Shop</div>
+              <div class="text-[10px] font-semibold text-crimson-700 hidden sm:block">Jabodetabek &amp; Pulau Jawa</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right: Cart + Account -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button onclick="navigate('#/keranjang')" aria-label="Keranjang" class="relative p-2 sm:px-3.5 sm:py-2 rounded-xl bg-crimson-50 hover:bg-crimson-100 text-crimson-700 transition flex items-center gap-1.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-bold">Keranjang</span>
+            <span id="header-cart-badge" class="absolute -top-1 -right-1 sm:static inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-gold-500 text-obsidian-900 text-[10px] font-extrabold">0</span>
+          </button>
+          <div id="header-auth-slot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER NAVIGATION DRAWER (GARIS 3 ☰)                              -->
+  <!-- ===================================================================== -->
+  <div id="drawer-overlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/55 z-50 hidden transition-opacity"></div>
+  <aside id="drawer" class="fixed top-0 left-0 z-50 h-full w-80 max-w-[85vw] bg-white shadow-2xl transform -translate-x-full transition-transform duration-200 flex flex-col">
+    <div id="drawer-header" class="bg-obsidian-900 text-white p-5"></div>
+    <nav id="drawer-nav" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+    <div id="drawer-footer" class="p-3 border-t border-cream-200 bg-cream-100"></div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-PAGE VIEWPORT                                              -->
+  <!-- ===================================================================== -->
+  <main id="app-view" class="flex-1 w-full pb-20 md:pb-8"></main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian-900 text-cream-200 border-t border-obsidian-700 pb-20 md:pb-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-5 text-xs">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 shrink-0"><use href="#dameat-logo" /></svg>
+          <div>
+            <div class="font-extrabold text-white text-sm">DAmeat Shop — Jabodetabek &amp; Pulau Jawa</div>
+            <div class="text-[11px] text-cream-300/80">Program Studi Bisnis Digital — ITSB (Institut Teknologi Sains Bandung), 2026</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-semibold">
+          <button onclick="navigate('#/beranda')" class="hover:text-gold-500 transition">Beranda</button>
+          <button onclick="navigate('#/katalog')" class="hover:text-gold-500 transition">Katalog</button>
+          <button onclick="navigate('#/patungan')" class="hover:text-gold-500 transition">Patungan BBQ</button>
+          <button onclick="navigate('#/qurban')" class="hover:text-gold-500 transition">Tabungan Qurban</button>
+          <button onclick="navigate('#/asisten')" class="hover:text-gold-500 transition">Asisten AI</button>
+          <button onclick="navigate('#/tentang')" class="hover:text-gold-500 transition">Tentang Kami</button>
+        </div>
+      </div>
+      <div class="border-t border-obsidian-700/80 pt-4 text-center sm:text-left text-[10px] text-cream-300/60">
+        Sumber foto: dokumentasi foto asli penelusuran web (Pexels, Unsplash, Wikimedia Commons, Kompas Food, dan katalog butcher/kuliner terkait)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (5 IKON CEPAT)                           -->
+  <!-- ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-cream-300 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]"></nav>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" onclick="closeModal()" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div id="modal-box" onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 page-enter"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION ENGINE                                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'dameat_shop_multipage_v7';
+
+    // Password hashing helper (deterministic local hash)
+    function hashPassword(pwd) {
+      let h1 = 0xdeadbeef ^ pwd.length;
+      let h2 = 0x41c6ce57 ^ pwd.length;
+      for (let i = 0; i < pwd.length; i++) {
+        const ch = pwd.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return 'dm$' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    // 10 Realistis Kota/Wilayah Pengiriman Cold-Chain Jabodetabek & Pulau Jawa
+    const WILAYAH_ONGKIR = {
+      'Jakarta (Pusat/Selatan/Barat/Timur/Utara)': 18000,
+      'Bekasi & Cikarang': 15000,
+      'Depok': 18000,
+      'Tangerang & Tangerang Selatan': 20000,
+      'Bogor': 22000,
+      'Bandung & Cimahi': 32000,
+      'Cirebon & Jawa Barat Lainnya': 38000,
+      'Semarang & Jawa Tengah': 42000,
+      'Yogyakarta': 42000,
+      'Surabaya & Malang (Jawa Timur)': 48000
+    };
+
+    // Graceful Image Fallback handler (no ugly broken image icons)
+    function handleImgError(imgEl, label) {
+      if (imgEl.dataset.failed) return;
+      imgEl.dataset.failed = 'true';
+      const wrapper = document.createElement('div');
+      wrapper.className = imgEl.className + ' bg-gradient-to-br from-cream-200 to-crimson-50 flex flex-col items-center justify-center p-3 text-center border border-cream-300';
+      wrapper.innerHTML = `
+        <span class="text-crimson-700 font-extrabold text-xs sm:text-sm leading-tight">${label}</span>
+        <span class="text-[10px] text-obsidian-800/60 mt-1">Foto gagal dimuat — klik Edit URL Foto di Panel Admin</span>
+      `;
+      imgEl.replaceWith(wrapper);
+    }
+
+    function getSeedState() {
+      return {
+        currentUserEmail: null,
+        ownerEmails: ['owner@dameat.id', 'lupheehanasta@gmail.com', 'dinaalutfiaa803@gmail.com'],
+        adminEmails: ['admin@dameat.id'],
+        settings: {
+          adminWa: '6281234567890'
+        },
+        banners: {
+          hero: 'https://images.ctfassets.net/3s5io6mnxfqz/3WjVsH2nhtrA0LLmX7Ufh7/96e16b0e2d3d28f6d496c2f9a67535ca/AdobeStock_212241432.jpeg?w=1920',
+          promoBbq: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+          promoDaging: 'https://images.pexels.com/photos/35834168/pexels-photo-35834168/free-photo-of-fresh-cut-beef-slices-and-cubes-on-display.jpeg?h=1000&w=1500&fit=crop',
+          promoSate: 'https://images.pexels.com/photos/37058627/pexels-photo-37058627.jpeg?cs=srgb&dl=pexels-mohamed9380-37058627.jpg&fm=jpg',
+          promoQurban: 'https://images.pexels.com/photos/7590534/pexels-photo-7590534.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200',
+          splitPatungan: 'https://images.pexels.com/photos/8841120/pexels-photo-8841120.jpeg',
+          qurbanBanner: 'https://images.pexels.com/photos/16725950/pexels-photo-16725950/free-photo-of-herd-of-goats-on-a-pasture.jpeg'
+        },
+        users: [
+          { email: 'lupheehanasta@gmail.com', passwordHash: hashPassword('Hasaa081007'), name: 'Pemilik DAmeat', role: 'owner', wa: '081266886264', address: 'Jakarta Selatan', coins: 0, coinLogs: [] },
+          { email: 'dinaalutfiaa803@gmail.com', passwordHash: hashPassword('Dinalutfia08.'), name: 'Pemilik DAmeat', role: 'owner', wa: '081266886264', address: 'Jakarta Selatan', coins: 0, coinLogs: [] },
+          { email: 'admin@dameat.id', passwordHash: hashPassword('AdminDAmeat2026!'), name: 'Admin Operasional', role: 'admin', wa: '081200000002', address: 'Bekasi & Cikarang', coins: 0, coinLogs: [] },
+          {
+            email: 'andi@gmail.com', passwordHash: hashPassword('Andi1234'), name: 'Andi Pratama', role: 'pembeli',
+            wa: '081234560001', address: 'Jl. Summarecon Bekasi Boulevard No. 12, Bekasi', coins: 1990,
+            coinLogs: [{ id: 'K-101', date: '27 Des 2026', type: 'MASUK', amount: 1990, note: 'Reward 1% Paket Grill BBQ Hemat' }]
+          },
+          {
+            email: 'siti@gmail.com', passwordHash: hashPassword('Siti1234'), name: 'Siti Aminah', role: 'pembeli',
+            wa: '081234560003', address: 'Jl. Kemang Raya No. 45, Jakarta Selatan', coins: 0, coinLogs: []
+          },
+          {
+            email: 'budi@gmail.com', passwordHash: hashPassword('Budi1234'), name: 'Budi Santoso', role: 'pembeli',
+            wa: '081234560002', address: 'Jl. Dago No. 88, Bandung, Jawa Barat', coins: 5000,
+            coinLogs: [{ id: 'K-102', date: '28 Des 2026', type: 'MASUK', amount: 5000, note: 'Reward 1% Belanja Bulanan Daging' }]
+          }
+        ],
+        products: [
+          {
+            id: 1, name: 'Paket Grill BBQ Hemat', category: 'Paket BBQ', hpp: 169000, price: 199000, stock: 8, avg: 1.15, isAnimal: false,
+            image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+            desc: 'Untuk 4 orang: slice sapi 500 g, iga sapi 500 g, 20 tusuk sate sapi, dan saus. Tanpa alat.'
+          },
+          {
+            id: 2, name: 'Paket Grill BBQ Lengkap', category: 'Paket BBQ', hpp: 186000, price: 239000, stock: 3, avg: 0.20, isAnimal: false,
+            image: 'https://images.pexels.com/photos/23383499/pexels-photo-23383499/free-photo-of-close-up-of-a-steak-on-the-grill.jpeg',
+            desc: 'Isi sama seperti Hemat, ditambah pinjam grill 24 jam dan satu kaleng gas.'
+          },
+          {
+            id: 3, name: 'Daging sapi slice 500 g', category: 'Sapi', hpp: 62500, price: 78000, stock: 18, avg: 0.90, isAnimal: false,
+            image: 'https://static.vecteezy.com/system/resources/thumbnails/010/455/181/small_2x/fresh-beef-raw-sliced-was-served-for-sukiyaki-and-shabu-or-yakiniku-restaurant-which-it-put-on-black-plate-photo.jpg',
+            desc: 'Irisan tipis untuk grill, yakiniku, atau shabu.'
+          },
+          {
+            id: 4, name: 'Daging sapi 500 g', category: 'Sapi', hpp: 62500, price: 75000, stock: 15, avg: 0.80, isAnimal: false,
+            image: 'https://images.pexels.com/photos/35834168/pexels-photo-35834168/free-photo-of-fresh-cut-beef-slices-and-cubes-on-display.jpeg?h=1000&w=1500&fit=crop',
+            desc: 'Untuk rendang, semur, atau empal.'
+          },
+          {
+            id: 5, name: 'Daging kambing 500 g', category: 'Kambing', hpp: 70000, price: 85000, stock: 10, avg: 0.40, isAnimal: false,
+            image: 'https://theblackfarmer.com/cdn/shop/files/raw-Goat-Diced_Boneless.jpg?v=1773932096',
+            desc: 'Untuk gulai, tongseng, atau kari.'
+          },
+          {
+            id: 6, name: 'Iga sapi 500 g', category: 'Sapi', hpp: 45000, price: 55000, stock: 12, avg: 0.60, isAnimal: false,
+            image: 'https://theblackfarmer.com/cdn/shop/files/Beef-ShortRibs.jpg?v=1759761855',
+            desc: 'Untuk sop, bakar, atau konro.'
+          },
+          {
+            id: 7, name: 'Iga kambing 500 g', category: 'Kambing', hpp: 40000, price: 60000, stock: 8, avg: 0.35, isAnimal: false,
+            image: 'https://images.pexels.com/photos/36691281/pexels-photo-36691281/free-photo-of-fresh-lamb-chops-with-rosemary-on-tray.jpeg?cs=tinysrgb&dpr=1&w=500',
+            desc: 'Untuk bakar madu atau sop.'
+          },
+          {
+            id: 8, name: 'Tulang rusuk sapi 1 kg', category: 'Sapi', hpp: 55000, price: 65000, stock: 5, avg: 1.30, isAnimal: false,
+            image: 'https://www.allenbrothers.com/cdn/shop/files/WH_Wagyu_Beef_Ribs_2.webp?v=1785861465&width=1000',
+            desc: 'Untuk kaldu dan sop tulang.'
+          },
+          {
+            id: 9, name: 'Tulang rusuk kambing 1 kg', category: 'Kambing', hpp: 60000, price: 75000, stock: 6, avg: 0.30, isAnimal: false,
+            image: 'https://butchershops.gr/cdn/shop/products/katsikisia-paidakia.jpg?v=1759228679',
+            desc: 'Untuk tengkleng dan gulai balungan.'
+          },
+          {
+            id: 10, name: 'Sate kambing siap bakar', category: 'Sate', hpp: 48000, price: 65000, stock: 10, avg: 1.50, isAnimal: false,
+            image: 'https://asset.kompas.com/crops/MgWezN9w42DrkaEFYYpBERXKUFA=/0x0:780x390/1200x800/data/photo/2016/07/19/1227283bumi-aki-sate780x390.jpeg',
+            desc: '20 tusuk, sudah dibumbui, dikirim beku.'
+          },
+          {
+            id: 11, name: 'Sate sapi siap bakar', category: 'Sate', hpp: 43500, price: 60000, stock: 4, avg: 1.20, isAnimal: false,
+            image: 'https://tenina.com/cdn-cgi/image/width=1200,quality=82,format=auto,fit=cover/uploads/recipe-images/Beef-Satay-Sticks-OH-P.JPG',
+            desc: '20 tusuk, sudah dibumbui, dikirim beku.'
+          },
+          {
+            id: 12, name: 'Kambing aqiqah', category: 'Hewan', hpp: 2350000, price: 2700000, stock: 4, avg: 0.05, isAnimal: true,
+            image: 'https://images.pexels.com/photos/5178522/pexels-photo-5178522.jpeg',
+            desc: 'Kambing hidup sehat & cukup umur dari mitra peternak terpercaya, dikonfirmasi bersama admin.'
+          },
+          {
+            id: 13, name: 'Kambing qurban', category: 'Hewan', hpp: 3000000, price: 3500000, stock: 15, avg: 0.10, isAnimal: true,
+            image: 'https://images.pexels.com/photos/16725950/pexels-photo-16725950/free-photo-of-herd-of-goats-on-a-pasture.jpeg',
+            desc: 'Bisa dicicil lewat tabungan qurban sampai April 2027 (Idul Adha 1448 H diperkirakan 17 Mei 2027).'
+          }
+        ],
+        cart: [],
+        orders: [
+          {
+            id: 'DM-261229-01', userEmail: 'budi@gmail.com', customerName: 'Budi Santoso', date: '29 Des 2026 14:40',
+            address: 'Jl. Dago No. 88, Bandung, Jawa Barat',
+            items: [{ id: 12, name: 'Kambing aqiqah', qty: 1, price: 2700000, hpp: 2350000, isAnimal: true }],
+            subtotal: 2700000, ongkir: 0, coinUsed: 0, mdr: 8100, total: 2700000, method: 'QRIS', status: 'Selesai'
+          },
+          {
+            id: 'SP-261230-01', userEmail: 'andi@gmail.com', customerName: 'Andi Pratama', date: '30 Des 2026 10:15',
+            address: 'Jl. Summarecon Bekasi Boulevard No. 12, Bekasi',
+            items: [{ id: 1, name: 'Paket Grill BBQ Hemat', qty: 1, price: 199000, hpp: 169000, isAnimal: false }],
+            subtotal: 199000, ongkir: 15000, coinUsed: 0, mdr: 0, total: 214000, method: 'Split Pay QRIS', status: 'Menunggu Patungan', isSplit: true
+          }
+        ],
+        splitRooms: [
+          {
+            id: 'SP-261230-01', ownerEmail: 'andi@gmail.com', title: 'Paket Grill BBQ Hemat',
+            items: [{ id: 1, name: 'Paket Grill BBQ Hemat', qty: 1, price: 199000, hpp: 169000, isAnimal: false }],
+            wilayah: 'Bekasi & Cikarang', subtotal: 199000, ongkir: 15000, total: 214000, perPerson: 53500, status: 'Menunggu Patungan',
+            participants: [
+              { name: 'Andi', paid: true },
+              { name: 'Bunga', paid: true },
+              { name: 'Citra', paid: true },
+              { name: 'Dimas', paid: false }
+            ]
+          }
+        ],
+        qurbanSavings: [
+          {
+            id: 'QRB-2026-01', userEmail: 'siti@gmail.com', name: 'Siti Aminah',
+            packageName: 'Kambing qurban', target: 3500000, balance: 500000, monthly: 750000, months: 4,
+            status: 'Aktif Menabung',
+            deposits: [{ date: '30 Des 2026', amount: 500000, method: 'Virtual Account', verified: true, note: 'Setoran Awal (DP)' }]
+          }
+        ],
+        aiChat: [
+          { role: 'assistant', text: 'Halo Kak! Saya Asisten AI DAmeat Shop untuk wilayah Jabodetabek dan Pulau Jawa. Mau tanya porsi paket BBQ, rekomendasi potongan daging, atau tabungan kambing qurban?' }
+        ]
+      };
+    }
+
+    let storageAvailable = true;
+    let storageWarned = false;
+    let qrisTimerId = null;
+
+    function testStorage() {
+      try {
+        const k = '__dm_storage_test__';
+        localStorage.setItem(k, '1');
+        localStorage.removeItem(k);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    storageAvailable = testStorage();
+
+    function loadState() {
+      if (!storageAvailable) return getSeedState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getSeedState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.products)) return getSeedState();
+        if (!parsed.banners) parsed.banners = getSeedState().banners;
+        if (!Array.isArray(parsed.ownerEmails)) parsed.ownerEmails = getSeedState().ownerEmails;
+        if (!Array.isArray(parsed.adminEmails)) parsed.adminEmails = getSeedState().adminEmails;
+        return parsed;
+      } catch {
+        storageAvailable = false;
+        return getSeedState();
+      }
+    }
+
+    function saveState() {
+      if (!storageAvailable) {
+        if (!storageWarned) {
+          storageWarned = true;
+          setTimeout(() => showToast('Penyimpanan browser (localStorage) diblokir. Akun & data hanya bertahan selama tab ini terbuka.', 'error'), 200);
+        }
+        return false;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        storageAvailable = false;
+        if (!storageWarned) {
+          storageWarned = true;
+          setTimeout(() => showToast('Gagal menyimpan ke localStorage browser. Data hanya tersimpan sementara di tab ini.', 'error'), 200);
+        }
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderStorageWarningBanner() {
+      if (storageAvailable) return '';
+      return `
+        <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-[11px] leading-relaxed">
+          <strong>⚠️ Penyimpanan browser dibatasi (localStorage tidak aktif):</strong> Kemungkinan file dibuka di mode Incognito atau browser/preview bawaan aplikasi. Data pendaftaran akun baru hanya bertahan selama tab ini tidak ditutup. Buka langsung lewat Chrome/Edge biasa agar akun tersimpan permanen.
+        </div>
+      `;
+    }
+
+    let state = loadState();
+    let currentRoute = '#/beranda';
+    let redirectAfterLogin = null;
+
+    // Transient UI State
+    let catalogFilter = 'Semua';
+    let catalogSearch = '';
+    let catalogSort = 'populer';
+    let splitParticipantsText = 'Andi, Bunga, Citra, Dimas';
+    let splitUseCart = false;
+    let splitWilayah = 'Bekasi & Cikarang';
+    let checkoutUseCoin = false;
+    let checkoutWilayah = 'Bekasi & Cikarang';
+    let checkoutMethod = 'QRIS';
+    let akunTab = 'pesanan';
+    let adminTab = 'pesanan';
+    let ownerTab = 'keuangan';
+
+    const rp = (n) => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+
+    function getCurrentUser() {
+      if (!state.currentUserEmail) return null;
+      return state.users.find(u => u.email.toLowerCase() === state.currentUserEmail.toLowerCase()) || null;
+    }
+
+    function detectRoleByEmail(email) {
+      const e = (email || '').trim().toLowerCase();
+      if (state.ownerEmails.map(x => x.toLowerCase()).includes(e)) return 'owner';
+      if (state.adminEmails.map(x => x.toLowerCase()).includes(e)) return 'admin';
+      const user = state.users.find(u => u.email.toLowerCase() === e);
+      return user ? user.role : 'pembeli';
+    }
+
+    function getInitials(name) {
+      return (name || 'U').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const cls = {
+        success: 'bg-obsidian-900 text-white border-emerald-500/60',
+        error: 'bg-crimson-800 text-white border-crimson-600',
+        info: 'bg-obsidian-800 text-white border-gold-500/60'
+      }[type] || 'bg-obsidian-900 text-white border-emerald-500/60';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto toast-enter px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center gap-2.5 ${cls}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${type === 'error' ? 'bg-amber-300' : type === 'info' ? 'bg-gold-500' : 'bg-emerald-400'}"></span><span>${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function copyText(text, label = 'Teks') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`, 'success');
+      } catch {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // DRAWER, MODAL & ROUTER
+    // =========================================================================
+    function openDrawer() {
+      renderDrawer();
+      document.getElementById('drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer').classList.remove('-translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.add('hidden');
+      document.getElementById('drawer').classList.add('-translate-x-full');
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      if (qrisTimerId) {
+        clearInterval(qrisTimerId);
+        qrisTimerId = null;
+      }
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // FAKE / SIMULASI QRIS GENERATOR (100% LOKAL SVG — TANPA API EKSTERNAL)
+    // =========================================================================
+    function generateFakeQrisSvg(seedText, size = 188) {
+      const N = 25;
+      const grid = Array.from({ length: N }, () => Array(N).fill(0));
+      const reserved = Array.from({ length: N }, () => Array(N).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= N || c < 0 || c >= N) continue;
+            reserved[r][c] = true;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            grid[r][c] = (inOuter && (onBorder || inCore)) ? 1 : 0;
+          }
+        }
+      }
+
+      // Three standard QR corner finders
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      // Alignment pattern (5x5 at 16..20)
+      for (let dr = 0; dr < 5; dr++) {
+        for (let dc = 0; dc < 5; dc++) {
+          const r = 16 + dr, c = 16 + dc;
+          reserved[r][c] = true;
+          const border = dr === 0 || dr === 4 || dc === 0 || dc === 4;
+          const center = dr === 2 && dc === 2;
+          grid[r][c] = (border || center) ? 1 : 0;
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < N - 8; i++) {
+        if (!reserved[6][i]) { grid[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true; }
+        if (!reserved[i][6]) { grid[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true; }
+      }
+
+      // Deterministic PRNG seeded by seedText (hash)
+      let seed = 2166136261;
+      const s = String(seedText || 'DAMEAT-DEMO');
+      for (let i = 0; i < s.length; i++) {
+        seed ^= s.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      seed = seed >>> 0;
+      function nextBit() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return (seed >>> 16) & 1;
+      }
+
+      // Center quiet space for tiny DEMO badge (rows 10..14, cols 10..14)
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (reserved[r][c]) continue;
+          if (r >= 10 && r <= 14 && c >= 10 && c <= 14) {
+            grid[r][c] = 0;
+          } else {
+            grid[r][c] = nextBit();
+          }
+        }
+      }
+
+      const quiet = 2;
+      const vb = N + quiet * 2;
+      let rects = '';
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" rx="0.12" />`;
+          }
+        }
+      }
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${size}" height="${size}" class="mx-auto block bg-white rounded-xl border border-cream-300 shadow-inner" role="img" aria-label="QRIS Simulasi Palsu DAmeat Shop">
+          <rect width="${vb}" height="${vb}" fill="#FFFFFF" />
+          <g fill="#121619">${rects}</g>
+          <rect x="${quiet + 9.4}" y="${quiet + 10.6}" width="6.2" height="3.8" rx="0.9" fill="#9B1419" stroke="#FFFFFF" stroke-width="0.45" />
+          <text x="${quiet + 12.5}" y="${quiet + 13.15}" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="1.95" letter-spacing="0.15">DEMO</text>
+        </svg>
+      `;
+    }
+
+    function renderFakeQrisCard({ refId, amount, mdr = 0, label = 'Pembayaran Pesanan', compact = false }) {
+      const qrSize = compact ? 164 : 210;
+      const seed = `${refId}|${amount}|DAMEAT-SIMULASI`;
+      return `
+        <div class="rounded-2xl overflow-hidden border-2 border-crimson-700/25 bg-white shadow-sm">
+          <div class="bg-crimson-700 text-white px-4 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-extrabold tracking-tight ${compact ? 'text-sm' : 'text-base'}">QRIS</span>
+              <span class="text-[9px] text-cream-200 font-semibold hidden sm:inline">Standar Pembayaran Nasional</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-gold-500 text-obsidian-900 text-[9px] font-extrabold uppercase tracking-wide">Fake / Simulasi</span>
+          </div>
+          <div class="${compact ? 'p-3' : 'p-4'} text-center space-y-2">
+            <div class="leading-tight">
+              <div class="font-extrabold text-obsidian-900 ${compact ? 'text-xs' : 'text-sm'}">DAmeat Shop</div>
+              <div class="text-[10px] text-obsidian-800/65 font-mono">NMID: ID102026000000000 (DEMO)</div>
+              <div class="text-[10px] text-obsidian-800/70 font-semibold mt-0.5">${escapeHtml(label)} &bull; <span class="font-mono">${escapeHtml(refId)}</span></div>
+            </div>
+            <div class="py-1">${generateFakeQrisSvg(seed, qrSize)}</div>
+            <div class="bg-cream-100 rounded-xl px-3 py-2 border border-cream-300 flex items-center justify-between text-xs">
+              <span class="text-obsidian-800/75 font-semibold">Nominal</span>
+              <span class="font-extrabold text-crimson-700 ${compact ? 'text-sm' : 'text-base'}">${rp(amount)}</span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] px-1 text-obsidian-800/70">
+              <span>Biaya MDR QRIS</span>
+              <span class="font-bold ${mdr === 0 ? 'text-emerald-700' : 'text-obsidian-900'}">${mdr === 0 ? '0% (Rp0)' : '0,3% (' + rp(mdr) + ')'}</span>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-[10px] text-amber-900 font-semibold leading-snug">
+              ⚠️ QRIS palsu khusus simulasi tugas — tidak terhubung ke bank &amp; jangan ditransfer uang asli.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startQrisCountdown(elId, seconds = 900) {
+      if (qrisTimerId) {
+        clearInterval(qrisTimerId);
+        qrisTimerId = null;
+      }
+      let rem = seconds;
+      const tick = () => {
+        const el = document.getElementById(elId);
+        if (!el) {
+          clearInterval(qrisTimerId);
+          qrisTimerId = null;
+          return;
+        }
+        const m = String(Math.floor(rem / 60)).padStart(2, '0');
+        const s = String(rem % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+        if (rem > 0) rem--;
+      };
+      tick();
+      qrisTimerId = setInterval(tick, 1000);
+    }
+
+    function navigate(hash) {
+      if (!hash.startsWith('#/')) hash = '#/beranda';
+      window.location.hash = hash;
+      closeDrawer();
+    }
+
+    function applyRouteGuard(route) {
+      const user = getCurrentUser();
+      if (route === '#/pemilik') {
+        if (!user || user.role !== 'owner') {
+          showToast('Halaman ini khusus Pemilik DAmeat Shop.', 'error');
+          redirectAfterLogin = '#/pemilik';
+          return user ? '#/beranda' : '#/masuk';
+        }
+      }
+      if (route === '#/admin') {
+        if (!user || (user.role !== 'admin' && user.role !== 'owner')) {
+          showToast('Halaman ini khusus Admin Operasional / Pemilik.', 'error');
+          redirectAfterLogin = '#/admin';
+          return user ? '#/beranda' : '#/masuk';
+        }
+      }
+      if (route === '#/akun' && !user) {
+        showToast('Silakan masuk untuk melihat akun Anda.', 'info');
+        redirectAfterLogin = '#/akun';
+        return '#/masuk';
+      }
+      return route;
+    }
+
+    function handleRouteChange() {
+      let target = window.location.hash || '#/beranda';
+      if (target === '#' || target === '#/') target = '#/beranda';
+      const allowed = applyRouteGuard(target);
+      if (allowed !== target) { window.location.hash = allowed; return; }
+      currentRoute = allowed;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderChrome();
+      renderPage();
+    }
+
+    function renderChrome() {
+      const user = getCurrentUser();
+      const cartQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('header-cart-badge').textContent = cartQty;
+
+      const authSlot = document.getElementById('header-auth-slot');
+      if (!user) {
+        authSlot.innerHTML = `<button onclick="navigate('#/masuk')" class="px-3.5 py-2 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-bold transition shadow-sm">Masuk</button>`;
+      } else {
+        const dest = user.role === 'owner' ? '#/pemilik' : user.role === 'admin' ? '#/admin' : '#/akun';
+        const shortName = user.name.split(' ')[0];
+        authSlot.innerHTML = `
+          <button onclick="navigate('${dest}')" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-obsidian-900 hover:bg-crimson-700 text-white transition">
+            <span class="w-7 h-7 rounded-full bg-gold-500 text-obsidian-900 font-extrabold text-[11px] flex items-center justify-center">${getInitials(user.name)}</span>
+            <span class="hidden sm:inline text-xs font-bold max-w-[90px] truncate">${shortName}</span>
+          </button>
+        `;
+      }
+      renderDrawer();
+      renderBottomNav();
+    }
+
+    function renderDrawer() {
+      const user = getCurrentUser();
+      const cartQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('drawer-header').innerHTML = `
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-12 h-12 shrink-0"><use href="#dameat-logo" /></svg>
+            <div>
+              <div class="font-extrabold text-base leading-tight">DAmeat Shop</div>
+              <div class="text-[11px] text-cream-300">Jabodetabek &amp; Pulau Jawa</div>
+            </div>
+          </div>
+          <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-cream-300 hover:bg-obsidian-800">✕</button>
+        </div>
+        ${user ? `
+          <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold-500 text-obsidian-900 font-extrabold text-xs flex items-center justify-center shrink-0">${getInitials(user.name)}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${user.name}</div>
+              <div class="text-[10px] text-cream-300 truncate">${user.email}</div>
+            </div>
+          </div>
+        ` : `
+          <div class="flex gap-2">
+            <button onclick="navigate('#/masuk')" class="flex-1 py-2 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white text-xs font-bold transition">Masuk</button>
+            <button onclick="navigate('#/daftar')" class="flex-1 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-700 text-cream-100 text-xs font-bold transition">Daftar</button>
+          </div>
+        `}
+      `;
+
+      const links = [
+        { hash: '#/beranda', label: 'Beranda (Promosi)', icon: '🏠' },
+        { hash: '#/katalog', label: 'Katalog Produk', icon: '🥩' },
+        { hash: '#/patungan', label: 'Patungan BBQ (Split Pay)', icon: '👥' },
+        { hash: '#/qurban', label: 'Tabungan Qurban', icon: '🌙' },
+        { hash: '#/asisten', label: 'Asisten AI', icon: '✨' },
+        { hash: '#/keranjang', label: 'Keranjang', icon: '🛒', badge: cartQty },
+        { hash: '#/tentang', label: 'Tentang Kami', icon: 'ℹ️' }
+      ];
+
+      let html = `<div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-obsidian-800/50">Menu Utama</div>`;
+      html += links.map(l => {
+        const active = currentRoute === l.hash;
+        return `
+          <button onclick="navigate('${l.hash}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+            active ? 'bg-crimson-700 text-white shadow-sm' : 'text-obsidian-800 hover:bg-crimson-50 hover:text-crimson-700'
+          }">
+            <span class="flex items-center gap-3"><span>${l.icon}</span><span>${l.label}</span></span>
+            ${l.badge > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${active ? 'bg-gold-500 text-obsidian-900' : 'bg-crimson-100 text-crimson-700'}">${l.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      if (user && user.role === 'pembeli') {
+        html += `<div class="mt-3 pt-2 border-t border-cream-200 px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-obsidian-800/50">Akun Pembeli</div>`;
+        html += `<button onclick="navigate('#/akun')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${currentRoute === '#/akun' ? 'bg-crimson-700 text-white' : 'text-obsidian-800 hover:bg-crimson-50 hover:text-crimson-700'}"><span class="flex items-center gap-3"><span>👤</span><span>Akun &amp; Pesanan Saya</span></span><span class="text-[10px] font-extrabold text-gold-600">${user.coins.toLocaleString('id-ID')}</span></button>`;
+      }
+      if (user && (user.role === 'admin' || user.role === 'owner')) {
+        html += `<div class="mt-3 pt-2 border-t border-cream-200 px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-crimson-700">Manajemen Toko</div>`;
+        if (user.role === 'owner') {
+          html += `<button onclick="navigate('#/pemilik')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${currentRoute === '#/pemilik' ? 'bg-crimson-700 text-white' : 'text-obsidian-800 hover:bg-crimson-50 hover:text-crimson-700'}"><span>📊</span><span>Panel Pemilik</span></button>`;
+        }
+        html += `<button onclick="navigate('#/admin')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${currentRoute === '#/admin' ? 'bg-crimson-700 text-white' : 'text-obsidian-800 hover:bg-crimson-50 hover:text-crimson-700'}"><span>📦</span><span>Panel Admin</span></button>`;
+      }
+      document.getElementById('drawer-nav').innerHTML = html;
+      document.getElementById('drawer-footer').innerHTML = user
+        ? `<button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-white hover:bg-crimson-50 border border-cream-300 text-crimson-700 text-xs font-bold transition">Keluar dari Akun</button>`
+        : `<button onclick="navigate('#/masuk')" class="w-full py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-bold transition">Masuk / Daftar Akun</button>`;
+    }
+
+    function renderBottomNav() {
+      const user = getCurrentUser();
+      const akunTarget = !user ? '#/masuk' : user.role === 'owner' ? '#/pemilik' : user.role === 'admin' ? '#/admin' : '#/akun';
+      const akunLabel = !user ? 'Akun' : user.role === 'owner' ? 'Pemilik' : user.role === 'admin' ? 'Admin' : 'Akun';
+      const items = [
+        { hash: '#/beranda', label: 'Beranda', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+        { hash: '#/katalog', label: 'Katalog', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
+        { hash: '#/patungan', label: 'Patungan', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
+        { hash: '#/qurban', label: 'Qurban', icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+        { hash: akunTarget, label: akunLabel, icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' }
+      ];
+      document.getElementById('mobile-bottom-nav').innerHTML = `
+        <div class="grid grid-cols-5 h-16">
+          ${items.map(it => {
+            const active = currentRoute === it.hash;
+            return `
+              <button onclick="navigate('${it.hash}')" class="flex flex-col items-center justify-center gap-0.5 transition ${active ? 'text-crimson-700' : 'text-obsidian-800/60'}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${active ? '2.4' : '1.9'}" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="${it.icon}" />
+                </svg>
+                <span class="text-[10px] font-bold">${it.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // AUTH ACTIONS (SINGLE LOGIN, AUTO-DETECT ROLE BY EMAIL)
+    // =========================================================================
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+      const pwd = (document.getElementById('login-password').value || '').trim();
+      const errEl = document.getElementById('login-error');
+
+      const user = state.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        const isWhitelisted = state.ownerEmails.map(x => x.toLowerCase()).includes(email) ||
+          state.adminEmails.map(x => x.toLowerCase()).includes(email);
+        errEl.textContent = isWhitelisted
+          ? 'Email ini terdaftar di whitelist Admin/Pemilik, tetapi belum memiliki kata sandi. Minta Pemilik membuat akun & kata sandinya melalui Panel Pemilik.'
+          : 'Email belum terdaftar di browser ini. Periksa ejaan email atau klik "Daftar sekarang" untuk membuat akun baru.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (user.passwordHash !== hashPassword(pwd)) {
+        errEl.textContent = 'Kata sandi salah untuk email ini. Klik tombol "Lihat" untuk memeriksa huruf besar/kecil.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      const detectedRole = detectRoleByEmail(email);
+      user.role = detectedRole;
+      state.currentUserEmail = user.email;
+      saveState();
+
+      if (detectedRole === 'owner') {
+        showToast('Selamat datang, Pemilik DAmeat Shop', 'success');
+        redirectAfterLogin = null;
+        navigate('#/pemilik');
+      } else if (detectedRole === 'admin') {
+        showToast('Selamat datang, Admin Operasional', 'success');
+        redirectAfterLogin = null;
+        navigate('#/admin');
+      } else {
+        showToast(`Selamat datang kembali, ${user.name.split(' ')[0]}`, 'success');
+        const dest = redirectAfterLogin || '#/akun';
+        redirectAfterLogin = null;
+        navigate(dest);
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = (document.getElementById('reg-name').value || '').trim();
+      const email = (document.getElementById('reg-email').value || '').trim().toLowerCase();
+      const wa = (document.getElementById('reg-wa').value || '').trim();
+      const address = (document.getElementById('reg-address').value || '').trim();
+      const pwd = (document.getElementById('reg-password').value || '').trim();
+      const errEl = document.getElementById('reg-error');
+
+      if (!name || !email) {
+        errEl.textContent = 'Nama lengkap dan email wajib diisi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (pwd.length < 6) {
+        errEl.textContent = 'Kata sandi minimal 6 karakter (spasi di awal/akhir tidak dihitung).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const ownerLower = state.ownerEmails.map(x => x.toLowerCase());
+      const adminLower = state.adminEmails.map(x => x.toLowerCase());
+      if (email.endsWith('@dameat.id') || ownerLower.includes(email) || adminLower.includes(email)) {
+        errEl.textContent = 'Email ini khusus internal / sudah masuk whitelist dan tidak bisa didaftarkan dari formulir publik.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        errEl.textContent = 'Email sudah terdaftar. Silakan masuk menggunakan kata sandi Anda.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.users.push({
+        email, passwordHash: hashPassword(pwd), name, role: 'pembeli',
+        wa: wa || '-', address: address || 'Jabodetabek', coins: 0, coinLogs: []
+      });
+      state.currentUserEmail = email;
+      const saved = saveState();
+      showToast(
+        saved
+          ? `Akun berhasil dibuat & tersimpan! Selamat datang, ${name.split(' ')[0]}`
+          : `Akun dibuat sementara (storage browser diblokir). Selamat datang, ${name.split(' ')[0]}`,
+        saved ? 'success' : 'info'
+      );
+      navigate('#/akun');
+    }
+
+    function togglePasswordVisibility(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Sembunyikan'; }
+      else { inp.type = 'password'; btn.textContent = 'Lihat'; }
+    }
+
+    function logoutUser() {
+      state.currentUserEmail = null;
+      saveState();
+      closeDrawer();
+      showToast('Anda telah keluar dari akun.', 'info');
+      navigate('#/beranda');
+    }
+
+    // =========================================================================
+    // CART ACTIONS
+    // =========================================================================
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return showToast('Stok produk sedang habis.', 'error');
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty >= p.stock) return showToast(`Maksimal stok tersedia (${p.stock}).`, 'info');
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: p.id, name: p.name, price: p.price, hpp: p.hpp, qty: 1, isAnimal: p.isAnimal, image: p.image });
+      }
+      saveState();
+      renderChrome();
+      if (currentRoute === '#/katalog' || currentRoute === '#/keranjang') renderPage();
+      showToast(`${p.name} ditambahkan ke keranjang.`, 'success');
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const p = state.products.find(x => x.id === id);
+      const next = state.cart[idx].qty + delta;
+      if (next <= 0) state.cart.splice(idx, 1);
+      else if (p && next > p.stock) return showToast(`Maksimal stok (${p.stock}).`, 'info');
+      else state.cart[idx].qty = next;
+      saveState();
+      renderChrome();
+      renderPage();
+    }
+
+    // =========================================================================
+    // PAGE RENDERER DISPATCH
+    // =========================================================================
+    function renderPage() {
+      const el = document.getElementById('app-view');
+      const map = {
+        '#/beranda': renderBeranda,
+        '#/katalog': renderKatalog,
+        '#/patungan': renderPatungan,
+        '#/qurban': renderQurban,
+        '#/asisten': renderAsisten,
+        '#/keranjang': renderKeranjang,
+        '#/masuk': renderMasuk,
+        '#/daftar': renderDaftar,
+        '#/akun': renderAkun,
+        '#/admin': renderAdmin,
+        '#/pemilik': renderPemilik,
+        '#/tentang': renderTentang
+      };
+      const fn = map[currentRoute] || renderBeranda;
+      el.innerHTML = `<div class="page-enter">${fn()}</div>`;
+      if (currentRoute === '#/asisten') {
+        const box = document.getElementById('ai-chat-scroll');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 1: BERANDA (MURNI PROMOSI & VISUAL EDITORIAL — TANPA GRID BELANJA)
+    // -------------------------------------------------------------------------
+    function renderBeranda() {
+      const b = state.banners;
+      const editorialGallery = [
+        { title: 'BBQ Grill Outdoor', tag: 'Paket BBQ', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', caption: 'Paket siap panggang untuk momen kumpul & akhir pekan.' },
+        { title: 'Yakiniku Slice Tipis', tag: 'Sapi', img: 'https://cdn.shopify.com/s/files/1/0934/0905/1006/files/yakiniku-on-a-grill-pan-1x1.jpg', caption: 'Irisan presisi tinggi, empuk untuk grill dan shabu.' },
+        { title: 'Sate Bakar Arang', tag: 'Sate', img: 'https://images.pexels.com/photos/37058627/pexels-photo-37058627.jpeg?cs=srgb&dl=pexels-mohamed9380-37058627.jpg&fm=jpg', caption: 'Sudah dibumbui meresap, dikirim beku cold-chain.' },
+        { title: 'Rendang Sapi Nusantara', tag: 'Sapi', img: 'https://images.pexels.com/photos/37081040/pexels-photo-37081040.jpeg?cs=srgb&dl=pexels-teguh-s-2158249249-37081040.jpg&fm=jpg', caption: 'Potongan daging pilihan yang tidak mudah hancur.' },
+        { title: 'Sop & Iga Bakar', tag: 'Sapi', img: 'https://images.pexels.com/photos/37065731/pexels-photo-37065731/free-photo-of-masakan-indonesia-lezat-yang-disajikan-di-piring-dengan-iga.jpeg?cs=tinysrgb&dpr=1&w=500', caption: 'Kaldu gurih alami dari tulang rusuk & iga segar.' },
+        { title: 'Gulai & Tengkleng Kambing', tag: 'Kambing', img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Gulai_kambing_masakan_Padang.JPG/1280px-Gulai_kambing_masakan_Padang.JPG?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=thumbnail', caption: 'Potongan kambing higienis dari mitra peternak tepercaya.' }
+      ];
+
+      return `
+        <!-- 1. FULL-WIDTH HERO PROMOSI -->
+        <section class="relative min-h-[460px] sm:min-h-[540px] flex items-center bg-obsidian-900 overflow-hidden">
+          <img referrerpolicy="no-referrer" src="${b.hero}" alt="BBQ Grill DAmeat Shop" onerror="handleImgError(this, 'DAmeat Shop BBQ')" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/90 via-obsidian-900/75 to-obsidian-900/30"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+            <div class="max-w-2xl space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson-700/90 text-white text-[11px] font-bold tracking-wide shadow-md">
+                Rantai Pasok Dingin (Cold-Chain) Terstandar
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.12] tracking-tight">
+                Daging Segar, Paket BBQ &amp; Qurban Terpercaya untuk Jabodetabek dan Pulau Jawa
+              </h1>
+              <p class="text-sm sm:text-base text-cream-200 leading-relaxed max-w-xl">
+                Dipilih dari mitra peternak terpercaya dan diproses higienis bersama mitra RPH tepercaya dengan pengemasan vakum dingin agar kesegaran terjaga hingga ke meja makan Anda.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigate('#/katalog')" class="px-6 py-3.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+                  Jelajahi Katalog
+                </button>
+                <button onclick="navigate('#/patungan')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-xs sm:text-sm transition">
+                  Lihat Promo BBQ
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STRIP PROMO UNGGULAN (4 KARTU KAMPANYE BERGAMBAR BESAR) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-700">Kampanye &amp; Promo Pilihan</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian-900 mt-1">Semua Kebutuhan Momen Kebersamaan</h2>
+            </div>
+            <p class="text-xs text-obsidian-800/70">Klik promo untuk melihat informasi lengkap</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="group bg-white rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:shadow-xl transition flex flex-col">
+              <div class="h-44 overflow-hidden relative">
+                <img referrerpolicy="no-referrer" src="${b.promoBbq}" alt="Promo Paket BBQ" onerror="handleImgError(this, 'Promo Paket BBQ')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gold-500 text-obsidian-900 text-[10px] font-extrabold">Akhir Pekan &amp; Thn Baru</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-base text-obsidian-900">Paket Grill BBQ 4 Orang</h3>
+                  <p class="text-xs text-obsidian-800/75 mt-1.5 leading-relaxed">Mulai Rp199.000 (atau ~Rp50rb/orang dengan Patungan Split Pay tanpa biaya tambahan).</p>
+                </div>
+                <button onclick="navigate('#/patungan')" class="mt-4 w-full py-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-700 text-crimson-700 hover:text-white text-xs font-extrabold transition">Lihat Promo Patungan →</button>
+              </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:shadow-xl transition flex flex-col">
+              <div class="h-44 overflow-hidden relative">
+                <img referrerpolicy="no-referrer" src="${b.promoDaging}" alt="Daging Sapi & Kambing" onerror="handleImgError(this, 'Daging Sapi & Kambing')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian-900 text-white text-[10px] font-extrabold">Cold-Chain Jawa</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-base text-obsidian-900">Daging Sapi &amp; Kambing</h3>
+                  <p class="text-xs text-obsidian-800/75 mt-1.5 leading-relaxed">Potongan harian beku &amp; slice tipis siap olah, dikirim dingin ke Jabodetabek &amp; Pulau Jawa.</p>
+                </div>
+                <button onclick="catalogFilter='Semua'; navigate('#/katalog');" class="mt-4 w-full py-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-700 text-crimson-700 hover:text-white text-xs font-extrabold transition">Jelajahi Katalog →</button>
+              </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:shadow-xl transition flex flex-col">
+              <div class="h-44 overflow-hidden relative">
+                <img referrerpolicy="no-referrer" src="${b.promoSate}" alt="Sate Siap Bakar" onerror="handleImgError(this, 'Sate Siap Bakar')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-crimson-700 text-white text-[10px] font-extrabold">Siap Bakar</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-base text-obsidian-900">Sate Bumbu Meresap</h3>
+                  <p class="text-xs text-obsidian-800/75 mt-1.5 leading-relaxed">20 tusuk sate sapi &amp; kambing siap panggang tanpa repot meracik bumbu sendiri.</p>
+                </div>
+                <button onclick="catalogFilter='Sate'; navigate('#/katalog');" class="mt-4 w-full py-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-700 text-crimson-700 hover:text-white text-xs font-extrabold transition">Lihat Koleksi Sate →</button>
+              </div>
+            </div>
+
+            <div class="group bg-white rounded-3xl overflow-hidden border border-cream-300 shadow-sm hover:shadow-xl transition flex flex-col">
+              <div class="h-44 overflow-hidden relative">
+                <img referrerpolicy="no-referrer" src="${b.promoQurban}" alt="Tabungan Qurban" onerror="handleImgError(this, 'Tabungan Qurban')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold">1448 H • Escrow</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-extrabold text-base text-obsidian-900">Tabungan Qurban 1448 H</h3>
+                  <p class="text-xs text-obsidian-800/75 mt-1.5 leading-relaxed">Cicil kambing qurban mulai Rp3.500.000 menuju Idul Adha 17 Mei 2027 dengan saldo transparan.</p>
+                </div>
+                <button onclick="navigate('#/qurban')" class="mt-4 w-full py-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-700 text-crimson-700 hover:text-white text-xs font-extrabold transition">Program Tabungan →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SPLIT BANNER PROMOSI PATUNGAN -->
+        <section class="bg-cream-200 border-y border-cream-300">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 rounded-3xl overflow-hidden shadow-lg border border-cream-300 h-72 sm:h-80">
+              <img referrerpolicy="no-referrer" src="${b.splitPatungan}" alt="Acara Kumpul BBQ Bersama" onerror="handleImgError(this, 'Momen BBQ Bersama')" class="w-full h-full object-cover" />
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-crimson-100 text-crimson-700 text-xs font-extrabold">Fitur Unggulan • Split Pay 0% Biaya</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian-900 leading-tight">Makan Bareng Teman &amp; Kerabat, Tanpa Ada yang Menalangi</h2>
+              <p class="text-sm text-obsidian-800/80 leading-relaxed">
+                Sistem Patungan Split Pay DAmeat Shop membagi tagihan paket BBQ dan ongkir cold-chain secara otomatis ke setiap peserta. Pesanan langsung diproses setelah seluruh porsi lunas—tanpa bunga, tanpa denda, dan tanpa biaya admin.
+              </p>
+              <button onclick="navigate('#/patungan')" class="px-6 py-3 rounded-xl bg-obsidian-900 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold transition shadow-md">
+                Coba Simulasi Patungan →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. GALERI EDITORIAL INSPIRASI HIDANGAN ("DARI BARA KE MEJA MAKAN") -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-700">Inspirasi Kuliner</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian-900 mt-1">Dari Bara ke Meja Makan</h2>
+            <p class="text-xs sm:text-sm text-obsidian-800/70 mt-1.5">Pilih inspirasi hidangan untuk menjelajahi potongan daging yang sesuai di katalog.</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${editorialGallery.map(g => `
+              <button onclick="catalogFilter='${g.tag}'; navigate('#/katalog');" class="group relative rounded-3xl overflow-hidden h-48 sm:h-60 text-left shadow-sm hover:shadow-xl transition">
+                <img referrerpolicy="no-referrer" src="${g.img}" alt="${g.title}" onerror="handleImgError(this, '${g.title}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-900/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 text-white">
+                  <span class="inline-block px-2 py-0.5 rounded bg-gold-500 text-obsidian-900 text-[9px] font-extrabold uppercase mb-1.5">${g.tag}</span>
+                  <div class="font-extrabold text-sm sm:text-base leading-tight">${g.title}</div>
+                  <div class="text-[11px] text-cream-200 mt-0.5 line-clamp-1">${g.caption}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 5. KEUNGGULAN & JAMINAN LAYANAN -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-cream-300 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-crimson-50 text-crimson-700 flex items-center justify-center text-lg mb-3">❄️</div>
+              <h3 class="font-extrabold text-sm text-obsidian-900">Cold-Chain Jabodetabek &amp; Jawa</h3>
+              <p class="text-xs text-obsidian-800/75 mt-1">Pengemasan vakum dingin terstandar menjangkau kota-kota utama di Pulau Jawa.</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-cream-300 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center text-lg mb-3">🪙</div>
+              <h3 class="font-extrabold text-sm text-obsidian-900">Koin Loyalitas 1%</h3>
+              <p class="text-xs text-obsidian-800/75 mt-1">Setiap belanja daging menghasilkan koin (1 koin = Rp1) untuk potongan belanja berikutnya.</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-cream-300 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg mb-3">💳</div>
+              <h3 class="font-extrabold text-sm text-obsidian-900">QRIS &amp; Virtual Account</h3>
+              <p class="text-xs text-obsidian-800/75 mt-1">QRIS MDR 0% untuk transaksi s.d. Rp500.000 dan 0,3% di atasnya sesuai aturan resmi.</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-cream-300 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-cream-200 text-obsidian-900 flex items-center justify-center text-lg mb-3">✅</div>
+              <h3 class="font-extrabold text-sm text-obsidian-900">Mitra Peternak Tersertifikasi</h3>
+              <p class="text-xs text-obsidian-800/75 mt-1">Bekerja sama dengan peternakan binaan &amp; mitra RPH tepercaya berstandar higienis.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. BANNER PROMO TABUNGAN QURBAN & AQIQAH -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <div class="relative rounded-3xl overflow-hidden bg-obsidian-900 shadow-lg">
+            <img referrerpolicy="no-referrer" src="${b.qurbanBanner}" alt="Kambing Qurban & Aqiqah" onerror="handleImgError(this, 'Tabungan Qurban & Aqiqah')" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+            <div class="relative z-10 p-7 sm:p-12 max-w-2xl text-white space-y-3">
+              <span class="px-3 py-1 rounded-full bg-gold-500 text-obsidian-900 text-[10px] font-extrabold uppercase">Persiapan Idul Adha 1448 H</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Ringankan Qurban &amp; Aqiqah dengan Dana Terpisah (Escrow)</h2>
+              <p class="text-xs sm:text-sm text-cream-200 leading-relaxed">
+                Hewan sehat &amp; cukup umur dari peternakan binaan tersertifikasi. Pantau saldo dan jadwal cicilan Anda secara transparan sampai April 2027.
+              </p>
+              <button onclick="navigate('#/qurban')" class="mt-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-obsidian-900 text-xs sm:text-sm font-extrabold transition">
+                Lihat Program Tabungan Qurban →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. BANNER TANYA ASISTEN AI -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="rounded-3xl bg-crimson-700 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold">Bingung Menentukan Porsi BBQ atau Potongan Daging?</h3>
+              <p class="text-xs sm:text-sm text-cream-100 mt-1">Tanyakan langsung ke Asisten AI DAmeat Shop untuk rekomendasi instan dari katalog.</p>
+            </div>
+            <button onclick="navigate('#/asisten')" class="px-6 py-3 rounded-xl bg-white text-crimson-700 hover:bg-cream-100 font-extrabold text-xs sm:text-sm shrink-0 transition">
+              ✨ Tanya Asisten AI
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 2: KATALOG PRODUK (13 PRODUK DENGAN FOTO ASLI)
+    // -------------------------------------------------------------------------
+    function renderKatalog() {
+      const cats = ['Semua', 'Paket BBQ', 'Sate', 'Sapi', 'Kambing', 'Hewan'];
+      let list = state.products.filter(p => {
+        const matchCat = catalogFilter === 'Semua' || p.category === catalogFilter;
+        const q = catalogSearch.toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (catalogSort === 'termurah') list = [...list].sort((a, b) => a.price - b.price);
+      if (catalogSort === 'termahal') list = [...list].sort((a, b) => b.price - a.price);
+      if (catalogSort === 'stok') list = [...list].sort((a, b) => b.stock - a.stock);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-obsidian-900">Katalog Produk (${list.length})</h1>
+              <p class="text-xs text-obsidian-800/70">Pengiriman dingin (cold-chain) menjangkau Jabodetabek dan Pulau Jawa</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input type="text" value="${catalogSearch}" oninput="catalogSearch=this.value; renderPage();" placeholder="Cari daging, sate, BBQ..." class="px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs font-medium w-48 sm:w-56 focus:outline-none focus:border-crimson-700" />
+              <select onchange="catalogSort=this.value; renderPage();" class="px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs font-bold">
+                <option value="populer" ${catalogSort === 'populer' ? 'selected' : ''}>Urutkan: Terpopuler</option>
+                <option value="termurah" ${catalogSort === 'termurah' ? 'selected' : ''}>Harga: Termurah</option>
+                <option value="termahal" ${catalogSort === 'termahal' ? 'selected' : ''}>Harga: Termahal</option>
+                <option value="stok" ${catalogSort === 'stok' ? 'selected' : ''}>Stok Terbanyak</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-5">
+            ${cats.map(c => `
+              <button onclick="catalogFilter='${c}'; renderPage();" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition ${
+                catalogFilter === c ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white text-obsidian-800 border-cream-300 hover:border-crimson-700/50'
+              }">${c}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            ${list.map(p => {
+              const coin = p.isAnimal ? 0 : Math.floor(p.price * 0.01);
+              return `
+                <div class="bg-white rounded-2xl overflow-hidden border border-cream-300 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                  <div onclick="openProductModal(${p.id})" class="cursor-pointer">
+                    <div class="h-36 sm:h-44 overflow-hidden relative bg-cream-200">
+                      <img referrerpolicy="no-referrer" src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+                      <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold shadow-sm ${p.stock <= 5 ? 'bg-crimson-700 text-white' : 'bg-white/95 text-obsidian-900'}">Stok ${p.stock}</span>
+                    </div>
+                    <div class="p-3.5 sm:p-4">
+                      <div class="text-[10px] font-bold text-crimson-700 uppercase">${p.category}</div>
+                      <h3 class="font-bold text-xs sm:text-sm text-obsidian-900 line-clamp-2 mt-0.5 min-h-[2.4em]">${p.name}</h3>
+                      <div class="flex items-baseline justify-between mt-2 gap-1">
+                        <span class="font-extrabold text-sm sm:text-base text-crimson-700">${rp(p.price)}</span>
+                        ${coin > 0 ? `<span class="text-[9px] font-bold text-gold-600 bg-gold-50 px-1.5 py-0.5 rounded">+${coin}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="px-3.5 pb-3.5 sm:px-4 sm:pb-4">
+                    <button onclick="addToCart(${p.id})" ${p.stock === 0 ? 'disabled' : ''} class="w-full py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 disabled:bg-cream-200 text-white text-[11px] font-bold transition">
+                      ${p.stock === 0 ? 'Stok Habis' : '+ Keranjang'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="mt-8 text-center text-[11px] text-obsidian-800/60">
+            Sumber foto: dokumentasi foto asli penelusuran web (Pexels, Unsplash, Wikimedia Commons, Kompas Food, dan katalog butcher/kuliner terkait)
+          </div>
+        </div>
+      `;
+    }
+
+    function openProductModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const isQurban = p.name.toLowerCase().includes('qurban');
+      const isBbq = p.category === 'Paket BBQ' || p.category === 'Sate';
+      openModal(`
+        <div>
+          <div class="relative h-60 sm:h-72 bg-cream-200 overflow-hidden">
+            <img referrerpolicy="no-referrer" src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-full h-full object-cover" />
+            <button onclick="closeModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-obsidian-900/75 text-white font-bold">✕</button>
+            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 text-crimson-700 text-xs font-extrabold">${p.category}</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-obsidian-900">${p.name}</h3>
+            <div class="text-2xl font-extrabold text-crimson-700 mt-1 mb-3">${rp(p.price)}</div>
+            <p class="text-xs sm:text-sm text-obsidian-800/80 leading-relaxed mb-4">${p.desc}</p>
+            <div class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs text-obsidian-800 mb-5">
+              ❄️ Pengemasan vakum dingin (cold-chain) tersedia untuk <strong>Jabodetabek dan Pulau Jawa</strong>. Simpan pada suhu beku (-18°C) sebelum diolah.
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs mb-5">
+              <span class="px-3 py-1 rounded-full bg-cream-100 font-bold">Stok Live: ${p.stock}</span>
+              ${!p.isAnimal ? `<span class="px-3 py-1 rounded-full bg-gold-50 text-gold-600 font-bold">+${Math.floor(p.price * 0.01)} Koin (1%)</span>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="addToCart(${p.id}); closeModal();" class="flex-1 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs sm:text-sm font-extrabold">+ Tambah ke Keranjang</button>
+              ${isBbq ? `<button onclick="closeModal(); navigate('#/patungan');" class="px-4 py-3 rounded-xl bg-gold-500 text-obsidian-900 text-xs sm:text-sm font-extrabold">Patungan</button>` : ''}
+              ${isQurban ? `<button onclick="closeModal(); navigate('#/qurban');" class="px-4 py-3 rounded-xl bg-gold-500 text-obsidian-900 text-xs sm:text-sm font-extrabold">Mulai Tabung</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 3: PATUNGAN BBQ (SPLIT PAY)
+    // -------------------------------------------------------------------------
+    function renderPatungan() {
+      const ongkir = WILAYAH_ONGKIR[splitWilayah] || 15000;
+      const subtotal = splitUseCart && state.cart.length > 0 ? state.cart.reduce((s, c) => s + c.price * c.qty, 0) : 199000;
+      const total = subtotal + ongkir;
+      const names = splitParticipantsText.split(',').map(x => x.trim()).filter(Boolean);
+      const perPerson = Math.ceil(total / Math.max(1, names.length));
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="mb-5">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-obsidian-900">Patungan BBQ / Split Pay (0% Biaya)</h1>
+            <p class="text-xs sm:text-sm text-obsidian-800/75 mt-1">Bagi tagihan paket grill dan ongkir Jabodetabek &amp; Pulau Jawa tanpa bunga maupun biaya tambahan. Pesanan diproses otomatis setelah semua porsi lunas.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-extrabold text-sm text-obsidian-900">Buat Tagihan Patungan</h2>
+                ${state.cart.length > 0 ? `<button onclick="splitUseCart=!splitUseCart; renderPage();" class="text-xs font-bold text-crimson-700 hover:underline">${splitUseCart ? 'Pakai Paket BBQ Default' : 'Pakai Isi Keranjang'}</button>` : ''}
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 text-xs font-semibold">
+                Item: <strong>${splitUseCart && state.cart.length > 0 ? state.cart.map(i => `${i.name} x${i.qty}`).join(', ') : 'Paket Grill BBQ Hemat (Rp199.000)'}</strong>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Kota / Wilayah Pengiriman (Cold-Chain)</label>
+                <select onchange="splitWilayah=this.value; renderPage();" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold">
+                  ${Object.entries(WILAYAH_ONGKIR).map(([k, v]) => `<option value="${k}" ${splitWilayah === k ? 'selected' : ''}>${k} — ${rp(v)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Nama Peserta (pisahkan dengan koma)</label>
+                <input type="text" value="${splitParticipantsText}" oninput="splitParticipantsText=this.value; updateSplitPreview();" placeholder="Andi, Bunga, Citra, Dimas" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold" />
+                <div class="text-[11px] text-obsidian-800/60 mt-1" id="sp-count-lbl">Jumlah peserta: ${names.length} orang</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-crimson-50 border border-crimson-100 flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] text-crimson-800">Porsi per orang (0% biaya)</div>
+                  <div id="sp-perperson-val" class="text-2xl font-extrabold text-crimson-700">${rp(perPerson)}</div>
+                </div>
+                <div class="text-right text-xs font-semibold">Total: <span id="sp-total-val">${rp(total)}</span></div>
+              </div>
+              <button onclick="createSplitRoom()" class="w-full py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs sm:text-sm font-extrabold transition">Buat Tagihan Patungan</button>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <h2 class="font-extrabold text-sm text-obsidian-900">Patungan Aktif (${state.splitRooms.length})</h2>
+              ${state.splitRooms.map(r => {
+                const paid = r.participants.filter(p => p.paid).length;
+                const pct = Math.round((paid / r.participants.length) * 100);
+
+                return `
+                  <div class="bg-white rounded-3xl p-5 border border-cream-300 shadow-sm">
+                    <div class="flex justify-between items-start gap-2 mb-2">
+                      <div>
+                        <div class="text-[10px] font-bold text-obsidian-800/60">${r.id} • ${r.wilayah}</div>
+                        <div class="font-extrabold text-sm">${r.title}</div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${r.status === 'Diproses' ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-100 text-gold-600'}">${r.status}</span>
+                    </div>
+                    <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden mb-3"><div class="h-full bg-crimson-700" style="width:${pct}%"></div></div>
+                    <div class="space-y-2 mb-3">
+                      ${r.participants.map((p, idx) => `
+                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream-100 text-xs">
+                          <span class="font-bold">${p.name}</span>
+                          ${p.paid ? `<span class="text-emerald-700 font-bold">✓ Lunas</span>` : `<button onclick="openSplitPayModal('${r.id}', ${idx})" class="px-3 py-1 rounded-lg bg-crimson-700 hover:bg-crimson-800 text-white font-bold text-[11px]">Bayar Porsi (QRIS/VA)</button>`}
+                        </div>
+                      `).join('')}
+                    </div>
+                    <button onclick="copySplitMessage('${r.id}')" class="w-full py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-xs font-bold">📋 Salin Pesan Tagihan untuk Grup</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copySplitMessage(roomId) {
+      const r = state.splitRooms.find(x => x.id === roomId);
+      if (!r) return;
+      const msg = `Halo semuanya! Patungan DAmeat Shop (${r.title} + ongkir ${r.wilayah} ${rp(r.ongkir)}) dibagi ${r.participants.length} = ${rp(r.perPerson)}/org:\n` +
+        r.participants.map(p => `- ${p.name}: ${p.paid ? 'Lunas' : 'Belum Lunas'}`).join('\n');
+      copyText(msg, 'Pesan Tagihan untuk Grup');
+    }
+
+    function updateSplitPreview() {
+      const ongkir = WILAYAH_ONGKIR[splitWilayah] || 15000;
+      const subtotal = splitUseCart && state.cart.length > 0 ? state.cart.reduce((s, c) => s + c.price * c.qty, 0) : 199000;
+      const total = subtotal + ongkir;
+      const names = splitParticipantsText.split(',').map(x => x.trim()).filter(Boolean);
+      const perPerson = Math.ceil(total / Math.max(1, names.length));
+      const cLbl = document.getElementById('sp-count-lbl');
+      const pVal = document.getElementById('sp-perperson-val');
+      if (cLbl) cLbl.textContent = `Jumlah peserta: ${names.length} orang`;
+      if (pVal) pVal.textContent = rp(perPerson);
+    }
+
+    function createSplitRoom() {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Silakan masuk terlebih dahulu untuk membuat patungan.', 'info');
+        redirectAfterLogin = '#/patungan';
+        return navigate('#/masuk');
+      }
+      const names = splitParticipantsText.split(',').map(x => x.trim()).filter(Boolean);
+      if (names.length < 2) return showToast('Masukkan minimal 2 nama peserta dipisah koma.', 'error');
+      const ongkir = WILAYAH_ONGKIR[splitWilayah] || 15000;
+      const items = splitUseCart && state.cart.length > 0
+        ? JSON.parse(JSON.stringify(state.cart))
+        : [{ id: 1, name: 'Paket Grill BBQ Hemat', qty: 1, price: 199000, hpp: 169000, isAnimal: false }];
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = subtotal + ongkir;
+      const id = 'SP-' + Math.floor(10000 + Math.random() * 90000);
+      state.splitRooms.unshift({
+        id, ownerEmail: user.email, title: items.map(i => i.name).join(', '),
+        items, wilayah: splitWilayah, subtotal, ongkir, total, perPerson: Math.ceil(total / names.length),
+        status: 'Menunggu Patungan', participants: names.map(name => ({ name, paid: false }))
+      });
+      state.orders.unshift({
+        id, userEmail: user.email, customerName: user.name, date: '30 Des 2026', address: splitWilayah,
+        items, subtotal, ongkir, coinUsed: 0, mdr: 0, total, method: 'Split Pay QRIS', status: 'Menunggu Patungan', isSplit: true
+      });
+      if (splitUseCart) { state.cart = []; splitUseCart = false; }
+      saveState();
+      renderChrome();
+      renderPage();
+      showToast('Tagihan Patungan berhasil dibuat!', 'success');
+    }
+
+    function openSplitPayModal(roomId, pIdx, method = 'QRIS') {
+      const room = state.splitRooms.find(r => r.id === roomId);
+      if (!room) return;
+      const p = room.participants[pIdx];
+      if (!p || p.paid) return;
+      const mdr = method === 'QRIS' && room.perPerson > 500000 ? Math.round(room.perPerson * 0.003) : 0;
+      const vaNumber = '88010812' + String(room.perPerson).slice(-4).padStart(4, '0') + String(pIdx + 1).padStart(4, '0');
+      openModal(`
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex justify-between items-start gap-2 border-b border-cream-200 pb-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-crimson-700">Simulasi Pembayaran Patungan</div>
+              <h3 class="font-extrabold text-base text-obsidian-900">Porsi ${escapeHtml(p.name)} — ${rp(room.perPerson)}</h3>
+              <div class="text-[11px] text-obsidian-800/70">${escapeHtml(room.title)} (${escapeHtml(room.id)})</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-100 font-bold shrink-0">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="openSplitPayModal('${room.id}', ${pIdx}, 'QRIS')" class="py-2 rounded-xl text-xs font-extrabold border transition ${method === 'QRIS' ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white border-cream-300 text-obsidian-800'}">QRIS (Fake QR)</button>
+            <button onclick="openSplitPayModal('${room.id}', ${pIdx}, 'Virtual Account')" class="py-2 rounded-xl text-xs font-extrabold border transition ${method === 'Virtual Account' ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white border-cream-300 text-obsidian-800'}">Virtual Account</button>
+          </div>
+          ${method === 'QRIS' ? `
+            ${renderFakeQrisCard({ refId: `${room.id}-P${pIdx + 1}`, amount: room.perPerson, mdr, label: `Patungan a.n. ${p.name}` })}
+            <div class="text-center text-[11px] text-obsidian-800/70">Batas waktu simulasi: <span id="split-qris-timer" class="font-mono font-bold text-crimson-700">15:00</span></div>
+          ` : `
+            <div class="rounded-2xl p-4 bg-cream-100 border border-cream-300 space-y-2 text-xs">
+              <div class="font-bold text-obsidian-900">Virtual Account Simulasi (BCA / Mandiri / BRI)</div>
+              <div class="p-3 rounded-xl bg-white border border-cream-300 flex items-center justify-between gap-2">
+                <span class="font-mono font-extrabold text-sm tracking-wider">${vaNumber}</span>
+                <button onclick="copyText('${vaNumber}', 'Nomor VA Demo')" class="px-2.5 py-1 rounded-lg bg-obsidian-900 text-white text-[10px] font-bold">Salin</button>
+              </div>
+              <div class="flex justify-between"><span>Nominal Transfer</span><span class="font-extrabold text-crimson-700">${rp(room.perPerson)}</span></div>
+              <div class="text-[10px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">⚠️ Nomor VA palsu khusus simulasi tugas.</div>
+            </div>
+          `}
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-cream-200 text-xs font-bold">Batal</button>
+            <button onclick="closeModal(); paySplitShare('${room.id}', ${pIdx});" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold">✓ Simulasi: Konfirmasi Sudah Bayar</button>
+          </div>
+        </div>
+      `);
+      if (method === 'QRIS') startQrisCountdown('split-qris-timer', 900);
+    }
+
+    function paySplitShare(roomId, pIdx) {
+      const room = state.splitRooms.find(r => r.id === roomId);
+      if (!room) return;
+      const p = room.participants[pIdx];
+      p.paid = true;
+      const allPaid = room.participants.every(x => x.paid);
+      if (allPaid && room.status !== 'Diproses') {
+        for (const it of room.items) {
+          const prod = state.products.find(pr => pr.id === it.id);
+          if (!prod || prod.stock < it.qty) {
+            p.paid = false;
+            return showToast('Transaksi dibatalkan (ROLLBACK): Stok produk tidak mencukupi!', 'error');
+          }
+        }
+        room.items.forEach(it => {
+          const prod = state.products.find(pr => pr.id === it.id);
+          if (prod) prod.stock -= it.qty;
+        });
+        room.status = 'Diproses';
+        const ord = state.orders.find(o => o.id === room.id);
+        if (ord) ord.status = 'Diproses';
+        const ownerUser = state.users.find(u => u.email === room.ownerEmail);
+        const reward = Math.floor(room.subtotal * 0.01);
+        if (ownerUser && reward > 0) {
+          ownerUser.coins += reward;
+          ownerUser.coinLogs.unshift({ id: 'K-' + Date.now().toString().slice(-4), date: '30 Des 2026', type: 'MASUK', amount: reward, note: `Reward 1% Split Pay ${room.id}` });
+        }
+        showToast(`Semua lunas! Pesanan ${room.id} Diproses & +${reward} Koin ditambahkan.`, 'success');
+      } else {
+        showToast(`Porsi ${p.name} ditandai Lunas.`, 'success');
+      }
+      saveState();
+      renderPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 4: TABUNGAN QURBAN (ESCROW)
+    // -------------------------------------------------------------------------
+    function renderQurban() {
+      const user = getCurrentUser();
+      const mySavings = user ? state.qurbanSavings.filter(q => q.userEmail === user.email || user.role !== 'pembeli') : [];
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="mb-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[11px] font-extrabold">Idul Adha 1448 H • Diperkirakan 17 Mei 2027</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-obsidian-900 mt-1">Tabungan Qurban (Escrow)</h1>
+            <p class="text-xs sm:text-sm text-obsidian-800/75 mt-1">Dana dicatat sebagai uang muka pembelian hewan (kewajiban) di rekening terpisah, bukan simpanan bank dan bukan omzet sebelum serah terima.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-sm space-y-4">
+              <h2 class="font-extrabold text-sm">Kalkulator &amp; Pendaftaran</h2>
+              <div>
+                <label class="block text-xs font-bold mb-1">Target Hewan</label>
+                <select id="q-pkg" onchange="calcQurban()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold">
+                  <option value="3500000">Kambing qurban — Rp3.500.000</option>
+                  <option value="2700000">Kambing aqiqah — Rp2.700.000</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Setoran Awal (Rp)</label>
+                  <input id="q-dp" type="number" value="500000" min="300000" step="50000" oninput="calcQurban()" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Lama Menabung: <span id="q-m-lbl" class="text-crimson-700">4 bln</span></label>
+                  <input id="q-months" type="range" min="1" max="4" value="4" oninput="calcQurban()" class="w-full accent-crimson-700 mt-2" />
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+                <div class="flex justify-between items-baseline">
+                  <span class="text-xs font-semibold">Setoran / bulan</span>
+                  <span id="q-monthly" class="text-xl font-extrabold text-crimson-700">Rp750.000</span>
+                </div>
+                <div id="q-sched" class="mt-2 pt-2 border-t border-cream-300 text-xs space-y-1">
+                  <div class="flex justify-between"><span>10 Jan 2027 (saldo Rp1.250.000)</span><span>Rp750.000</span></div>
+                  <div class="flex justify-between"><span>10 Feb 2027 (saldo Rp2.000.000)</span><span>Rp750.000</span></div>
+                  <div class="flex justify-between"><span>10 Mar 2027 (saldo Rp2.750.000)</span><span>Rp750.000</span></div>
+                  <div class="flex justify-between"><span>10 Apr 2027 (saldo Rp3.500.000)</span><span>Rp750.000</span></div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="registerQurban()" class="flex-1 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-extrabold">Daftar Tabungan Baru</button>
+                <button onclick="showAkadModal()" class="px-4 py-3 rounded-xl bg-cream-200 hover:bg-cream-300 text-obsidian-900 text-xs font-bold">Ringkasan Akad</button>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <h2 class="font-extrabold text-sm">Tabungan Berjalan</h2>
+              ${!user ? `
+                <div class="p-8 bg-white rounded-3xl border border-cream-300 text-center space-y-3">
+                  <p class="text-xs text-obsidian-800/75">Masuk ke akun Anda untuk melihat saldo dan mencatat setoran cicilan qurban.</p>
+                  <button onclick="redirectAfterLogin='#/qurban'; navigate('#/masuk');" class="px-5 py-2.5 rounded-xl bg-crimson-700 text-white text-xs font-bold">Masuk Sekarang</button>
+                </div>
+              ` : mySavings.length === 0 ? `
+                <div class="p-8 bg-white rounded-3xl border border-cream-300 text-center text-xs text-obsidian-800/70">Belum ada tabungan qurban aktif pada akun Anda.</div>
+              ` : mySavings.map(q => {
+                const pct = Math.min(100, Math.round((q.balance / q.target) * 100));
+                return `
+                  <div class="bg-white rounded-3xl p-5 border border-cream-300 shadow-sm space-y-3">
+                    <div class="flex justify-between items-start">
+                      <div>
+                        <div class="text-[10px] font-bold text-crimson-700">${q.id} • ${q.packageName}</div>
+                        <div class="font-extrabold text-sm">${q.name}</div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pct >= 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-100 text-gold-600'}">${q.status}</span>
+                    </div>
+                    <div class="flex justify-between text-xs font-bold"><span class="text-crimson-700 text-base">${rp(q.balance)}</span><span>${pct}% dari ${rp(q.target)}</span></div>
+                    <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden"><div class="h-full bg-crimson-700" style="width:${pct}%"></div></div>
+                    ${pct < 100 ? `<button onclick="openQurbanPayModal('${q.id}')" class="w-full py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-extrabold">Setor Cicilan via QRIS / VA (${rp(Math.min(q.monthly, q.target - q.balance))})</button>` : ''}
+                    <div class="text-[11px] space-y-1 pt-2 border-t border-cream-200">
+                      ${q.deposits.map(d => `<div class="flex justify-between"><span>${d.date} • ${d.note}</span><span class="font-bold text-emerald-700">+${rp(d.amount)}</span></div>`).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcQurban() {
+      const target = Number(document.getElementById('q-pkg').value);
+      const dp = Math.max(300000, Number(document.getElementById('q-dp').value || 500000));
+      const months = Number(document.getElementById('q-months').value);
+      const monthly = Math.ceil(Math.max(0, target - dp) / months);
+      document.getElementById('q-m-lbl').textContent = `${months} bln`;
+      document.getElementById('q-monthly').textContent = rp(monthly);
+      const mNames = ['Jan', 'Feb', 'Mar', 'Apr'];
+      let bal = dp;
+      let html = '';
+      for (let i = 0; i < months; i++) {
+        bal = Math.min(target, bal + monthly);
+        html += `<div class="flex justify-between"><span>10 ${mNames[i]} 2027 (saldo ${rp(bal)})</span><span>${rp(monthly)}</span></div>`;
+      }
+      document.getElementById('q-sched').innerHTML = html;
+    }
+
+    function registerQurban() {
+      const user = getCurrentUser();
+      if (!user) { showToast('Silakan masuk terlebih dahulu.', 'info'); redirectAfterLogin = '#/qurban'; return navigate('#/masuk'); }
+      const pkg = document.getElementById('q-pkg');
+      const target = Number(pkg.value);
+      const packageName = pkg.options[pkg.selectedIndex].text.split(' — ')[0];
+      const dp = Math.max(300000, Number(document.getElementById('q-dp').value || 500000));
+      const months = Number(document.getElementById('q-months').value);
+      const monthly = Math.ceil(Math.max(0, target - dp) / months);
+      state.qurbanSavings.unshift({
+        id: 'QRB-' + Math.floor(1000 + Math.random() * 9000), userEmail: user.email, name: user.name,
+        packageName, target, balance: dp, monthly, months, status: dp >= target ? 'Lunas - Menunggu Serah' : 'Aktif Menabung',
+        deposits: [{ date: '30 Des 2026', amount: dp, method: 'Virtual Account', verified: true, note: 'Setoran Awal (DP)' }]
+      });
+      saveState(); renderPage(); showToast('Tabungan Qurban berhasil didaftarkan!', 'success');
+    }
+
+    function openQurbanPayModal(id, method = 'QRIS') {
+      const q = state.qurbanSavings.find(x => x.id === id);
+      if (!q || q.balance >= q.target) return;
+      const amt = Math.min(q.monthly, q.target - q.balance);
+      const mdr = method === 'QRIS' && amt > 500000 ? Math.round(amt * 0.003) : 0;
+      const vaNumber = '88022027' + String(amt).slice(-4).padStart(4, '0') + String(q.deposits.length).padStart(4, '0');
+      openModal(`
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex justify-between items-start gap-2 border-b border-cream-200 pb-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-crimson-700">Setoran Escrow Qurban (Simulasi)</div>
+              <h3 class="font-extrabold text-base text-obsidian-900">${escapeHtml(q.packageName)} — ${rp(amt)}</h3>
+              <div class="text-[11px] text-obsidian-800/70">${escapeHtml(q.id)} &bull; ${escapeHtml(q.name)}</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-100 font-bold shrink-0">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="openQurbanPayModal('${q.id}', 'QRIS')" class="py-2 rounded-xl text-xs font-extrabold border transition ${method === 'QRIS' ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white border-cream-300 text-obsidian-800'}">QRIS (Fake QR)</button>
+            <button onclick="openQurbanPayModal('${q.id}', 'Virtual Account')" class="py-2 rounded-xl text-xs font-extrabold border transition ${method === 'Virtual Account' ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white border-cream-300 text-obsidian-800'}">Virtual Account</button>
+          </div>
+          ${method === 'QRIS' ? `
+            ${renderFakeQrisCard({ refId: `${q.id}-S${q.deposits.length}`, amount: amt, mdr, label: `Setoran Tabungan Qurban` })}
+            <div class="text-center text-[11px] text-obsidian-800/70">Batas waktu simulasi: <span id="qurban-qris-timer" class="font-mono font-bold text-crimson-700">15:00</span></div>
+          ` : `
+            <div class="rounded-2xl p-4 bg-cream-100 border border-cream-300 space-y-2 text-xs">
+              <div class="font-bold text-obsidian-900">Virtual Account Escrow Simulasi</div>
+              <div class="p-3 rounded-xl bg-white border border-cream-300 flex items-center justify-between gap-2">
+                <span class="font-mono font-extrabold text-sm tracking-wider">${vaNumber}</span>
+                <button onclick="copyText('${vaNumber}', 'Nomor VA Demo')" class="px-2.5 py-1 rounded-lg bg-obsidian-900 text-white text-[10px] font-bold">Salin</button>
+              </div>
+              <div class="flex justify-between"><span>Nominal Setoran</span><span class="font-extrabold text-crimson-700">${rp(amt)}</span></div>
+              <div class="text-[10px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2">⚠️ Nomor VA palsu khusus simulasi tugas.</div>
+            </div>
+          `}
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-cream-200 text-xs font-bold">Batal</button>
+            <button onclick="closeModal(); payQurban('${q.id}', '${method}');" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold">✓ Simulasi: Konfirmasi Setoran</button>
+          </div>
+        </div>
+      `);
+      if (method === 'QRIS') startQrisCountdown('qurban-qris-timer', 900);
+    }
+
+    function payQurban(id, method = 'QRIS') {
+      const q = state.qurbanSavings.find(x => x.id === id);
+      if (!q || q.balance >= q.target) return;
+      const amt = Math.min(q.monthly, q.target - q.balance);
+      q.balance += amt;
+      if (q.balance >= q.target) q.status = 'Lunas - Menunggu Serah';
+      q.deposits.unshift({ date: '10 Jan 2027', amount: amt, method, verified: true, note: `Setoran ke-${q.deposits.length}` });
+      saveState(); renderPage(); showToast(`Setoran ${rp(amt)} (${method}) berhasil dicatat ke rekening escrow.`, 'success');
+    }
+
+    function showAkadModal() {
+      openModal(`
+        <div class="p-6 space-y-3 text-xs sm:text-sm">
+          <div class="flex justify-between items-center border-b border-cream-200 pb-2">
+            <h3 class="font-extrabold text-base">Ringkasan Akad &amp; Ketentuan</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-cream-100">✕</button>
+          </div>
+          <p class="text-obsidian-800/80 leading-relaxed">
+            1. Dana dicatat sebagai <strong>uang muka pembelian hewan (kewajiban)</strong> di rekening terpisah, bukan simpanan bank dan bukan omzet sebelum hewan diserahkan.<br/>
+            2. Hewan sehat dan cukup umur sesuai syarat syariat dan <strong>Permentan 114/2014</strong> (kambing &gt; 1 tahun).<br/>
+            3. Jenis hewan, harga, jadwal serah (Idul Adha 1448 H diperkirakan 17 Mei 2027), dan aturan pengembalian dana tertulis jelas sejak awal.
+          </p>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-obsidian-900 text-white text-xs font-bold">Mengerti</button>
+        </div>
+      `);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 5: ASISTEN AI
+    // -------------------------------------------------------------------------
+    function renderAsisten() {
+      return `
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+          <div class="bg-white rounded-3xl border border-cream-300 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-obsidian-900 text-white flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-crimson-700 flex items-center justify-center font-extrabold text-xs">AI</div>
+                <div>
+                  <div class="font-extrabold text-sm">Asisten AI DAmeat Shop</div>
+                  <div class="text-[10px] text-emerald-400 font-semibold">Jabodetabek &amp; Pulau Jawa • Berbasis Katalog</div>
+                </div>
+              </div>
+              <a href="https://wa.me/${state.settings.adminWa}" target="_blank" class="text-[11px] font-bold text-gold-500 hover:underline">Chat Admin WA</a>
+            </div>
+            <div class="px-4 py-2 bg-amber-50 border-b border-amber-200 text-[11px] text-amber-900 font-medium">
+              🔒 UU PDP No. 27/2022: Jangan masukkan alamat, nomor WA, atau data pribadi ke asisten AI.
+            </div>
+            <div id="ai-chat-scroll" class="p-4 h-96 overflow-y-auto space-y-3 bg-cream-100/60">
+              ${state.aiChat.map(m => `
+                <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[85%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm ${m.role === 'user' ? 'bg-crimson-700 text-white rounded-br-sm' : 'bg-white border border-cream-200 text-obsidian-900 rounded-bl-sm'}">${m.text}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="px-4 pt-3 flex gap-1.5 overflow-x-auto no-scrollbar bg-white border-t border-cream-200">
+              ${['Paket apa untuk 8 orang?', 'Jangkauan pengiriman ke mana?', 'Bisa menabung kambing qurban?', 'Bagaimana sistem patungan?'].map(q => `
+                <button onclick="sendAi('${q}')" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-crimson-50 text-[11px] font-semibold whitespace-nowrap">${q}</button>
+              `).join('')}
+            </div>
+            <form onsubmit="handleAiSubmit(event)" class="p-3 bg-white flex gap-2">
+              <input id="ai-inp" type="text" placeholder="Tulis pertanyaan..." class="flex-1 px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs sm:text-sm focus:outline-none focus:border-crimson-700" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-bold">Kirim</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function localAiFallback(text) {
+      const q = text.toLowerCase();
+      if (q.includes('8 orang')) return 'Untuk 8 orang, saya sarankan 2 Paket Grill BBQ. Totalnya Rp398.000 (Hemat) atau Rp478.000 (Lengkap), bisa patungan 0% biaya di menu Patungan.';
+      if (q.includes('kirim') || q.includes('jangkauan') || q.includes('daerah')) return 'Pengiriman dingin (cold-chain) DAmeat Shop menjangkau Jabodetabek dan Pulau Jawa, termasuk Jakarta, Bekasi, Cikarang, Depok, Tangerang, Bogor, Bandung, Semarang, Yogyakarta, hingga Surabaya dan Malang.';
+      if (q.includes('patungan') || q.includes('split')) return 'Patungan Split Pay membagi total paket dan ongkir secara merata tanpa bunga maupun biaya tambahan. Pesanan diproses setelah semua porsi lunas.';
+      if (q.includes('qurban') || q.includes('nabung')) return 'Kambing qurban Rp3.500.000 dapat dicicil di menu Tabungan Qurban sampai April 2027. Dana disimpan terpisah sebagai uang muka pembelian hewan.';
+      return 'Untuk pertanyaan di luar katalog ini, silakan hubungi admin WhatsApp DAmeat Shop agar dibantu langsung ya Kak.';
+    }
+
+    async function sendAi(text) {
+      if (!text.trim()) return;
+      state.aiChat.push({ role: 'user', text }, { role: 'assistant', text: 'Sedang mengetik...' });
+      saveState(); renderPage();
+      const catalog = state.products.map(p => `${p.name} | ${rp(p.price)} | stok:${p.stock} | ${p.desc}`).join('\n');
+      let reply = null;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text }] }],
+            systemInstruction: { parts: [{ text: `Kamu asisten toko DAmeat Shop dengan jangkauan pengiriman dingin (cold-chain) Jabodetabek dan Pulau Jawa. Jawab ramah maksimal 4 kalimat hanya dari KATALOG berikut. Jangan mengarang harga atau sertifikat halal. Jangan menyebut istilah peternakan keluarga/usaha keluarga. Jangan meminta data pribadi.\nKATALOG:\n${catalog}` }] }
+          })
+        });
+        if (res.ok) { const d = await res.json(); reply = d?.candidates?.[0]?.content?.parts?.[0]?.text; }
+      } catch {}
+      state.aiChat[state.aiChat.length - 1] = { role: 'assistant', text: reply || localAiFallback(text) };
+      saveState(); renderPage();
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-inp');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = ''; sendAi(v);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 6: KERANJANG & CHECKOUT
+    // -------------------------------------------------------------------------
+    function renderKeranjang() {
+      const user = getCurrentUser();
+      if (state.cart.length === 0) {
+        return `
+          <div class="max-w-xl mx-auto px-4 py-16 text-center space-y-3">
+            <div class="text-5xl">🛒</div>
+            <h1 class="text-xl font-extrabold">Keranjang Belanja Kosong</h1>
+            <p class="text-xs text-obsidian-800/70">Jelajahi katalog daging segar &amp; paket BBQ untuk pengiriman Jabodetabek dan Pulau Jawa.</p>
+            <button onclick="navigate('#/katalog')" class="px-6 py-3 rounded-xl bg-crimson-700 text-white text-xs font-extrabold">Jelajahi Katalog</button>
+          </div>
+        `;
+      }
+      const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const meatSub = state.cart.filter(c => !c.isAnimal).reduce((s, c) => s + c.price * c.qty, 0);
+      const ongkir = WILAYAH_ONGKIR[checkoutWilayah] || 15000;
+      const coinMax = user ? Math.min(user.coins, subtotal + ongkir) : 0;
+      const coinUsed = checkoutUseCoin ? coinMax : 0;
+      const total = Math.max(0, subtotal + ongkir - coinUsed);
+      const mdr = checkoutMethod === 'QRIS' && total > 500000 ? Math.round(total * 0.003) : 0;
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <h1 class="text-xl sm:text-2xl font-extrabold mb-5">Keranjang &amp; Checkout</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3">
+              ${state.cart.map(c => `
+                <div class="bg-white rounded-2xl p-4 border border-cream-300 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm truncate">${c.name}</div>
+                    <div class="text-xs font-extrabold text-crimson-700 mt-0.5">${rp(c.price * c.qty)}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="updateCartQty(${c.id}, -1)" class="w-8 h-8 rounded-lg bg-cream-100 font-bold">−</button>
+                    <span class="w-6 text-center text-xs font-bold">${c.qty}</span>
+                    <button onclick="updateCartQty(${c.id}, 1)" class="w-8 h-8 rounded-lg bg-crimson-700 text-white font-bold">+</button>
+                  </div>
+                </div>
+              `).join('')}
+              ${user && user.coins > 0 ? `
+                <div class="p-4 rounded-2xl bg-gold-50 border border-gold-500/40 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-bold">Tukar Koin DAmeat (${user.coins.toLocaleString('id-ID')} Koin)</div>
+                    <div class="text-[11px] text-gold-600">Potongan hingga ${rp(coinMax)} (1 koin = Rp1)</div>
+                  </div>
+                  <input type="checkbox" ${checkoutUseCoin ? 'checked' : ''} onchange="checkoutUseCoin=this.checked; renderPage();" class="w-5 h-5 accent-crimson-700" />
+                </div>
+              ` : ''}
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-cream-300 shadow-sm space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Kota / Wilayah Pengiriman (Jabodetabek &amp; Pulau Jawa)</label>
+                <select onchange="checkoutWilayah=this.value; renderPage();" class="w-full px-3 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold">
+                  ${Object.entries(WILAYAH_ONGKIR).map(([k, v]) => `<option value="${k}" ${checkoutWilayah === k ? 'selected' : ''}>${k} (${rp(v)})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Metode Pembayaran</label>
+                <select onchange="checkoutMethod=this.value; renderPage();" class="w-full px-3 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-semibold">
+                  <option value="QRIS" ${checkoutMethod === 'QRIS' ? 'selected' : ''}>QRIS (${mdr === 0 ? 'MDR 0%' : 'MDR 0,3% = ' + rp(mdr)})</option>
+                  <option value="Virtual Account" ${checkoutMethod === 'Virtual Account' ? 'selected' : ''}>Virtual Account (BCA/Mandiri/BRI)</option>
+                </select>
+              </div>
+              <div class="space-y-1.5 text-xs pt-2 border-t border-cream-200">
+                <div class="flex justify-between"><span>Subtotal</span><span>${rp(subtotal)}</span></div>
+                <div class="flex justify-between"><span>Ongkir Cold-Chain</span><span>${rp(ongkir)}</span></div>
+                ${coinUsed > 0 ? `<div class="flex justify-between text-gold-600 font-bold"><span>Potongan Koin</span><span>-${rp(coinUsed)}</span></div>` : ''}
+                <div class="flex justify-between text-base font-extrabold pt-2 border-t border-cream-200"><span>Total Bayar</span><span class="text-crimson-700">${rp(total)}</span></div>
+                ${meatSub > 0 ? `<div class="text-[11px] text-emerald-700 font-semibold">Reward Koin 1%: +${Math.floor(meatSub * 0.01)} Koin</div>` : ''}
+              </div>
+              ${checkoutMethod === 'QRIS' ? `
+                ${renderFakeQrisCard({ refId: 'PREVIEW-DM', amount: total, mdr, label: 'Preview QRIS Checkout', compact: true })}
+              ` : `
+                <div class="rounded-2xl p-3.5 bg-cream-100 border border-cream-300 space-y-1.5 text-xs">
+                  <div class="font-bold text-obsidian-900">Nomor Virtual Account Simulasi</div>
+                  <div class="p-2.5 rounded-xl bg-white border border-cream-300 flex items-center justify-between gap-2">
+                    <span class="font-mono font-extrabold text-xs tracking-wider">88010812${String(total).slice(-4).padStart(4, '0')}2026</span>
+                    <button type="button" onclick="copyText('88010812${String(total).slice(-4).padStart(4, '0')}2026', 'Nomor VA Demo')" class="px-2 py-1 rounded bg-obsidian-900 text-white text-[10px] font-bold">Salin</button>
+                  </div>
+                  <div class="text-[10px] text-amber-900">Simulasi VA saja (BCA / Mandiri / BRI) — jangan ditransfer uang asli.</div>
+                </div>
+              `}
+              <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs sm:text-sm font-extrabold">
+                ${checkoutMethod === 'QRIS' ? 'Bayar dengan QRIS (Tampilkan QR)' : 'Buat Pesanan (Virtual Account)'}
+              </button>
+              <button onclick="sendCartWa()" class="w-full py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-xs font-bold">Salin &amp; Kirim ke WhatsApp Admin</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function placeOrder() {
+      const user = getCurrentUser();
+      if (!user) { showToast('Silakan masuk terlebih dahulu.', 'info'); redirectAfterLogin = '#/keranjang'; return navigate('#/masuk'); }
+      const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const ongkir = WILAYAH_ONGKIR[checkoutWilayah] || 15000;
+      const coinUsed = checkoutUseCoin ? Math.min(user.coins, subtotal + ongkir) : 0;
+      const total = Math.max(0, subtotal + ongkir - coinUsed);
+      const mdr = checkoutMethod === 'QRIS' && total > 500000 ? Math.round(total * 0.003) : 0;
+      const orderId = 'DM-' + Math.floor(100000 + Math.random() * 900000);
+
+      if (checkoutMethod === 'QRIS') {
+        openModal(`
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex justify-between items-start gap-2 border-b border-cream-200 pb-3">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-crimson-700">Checkout QRIS Simulasi</div>
+                <h3 class="font-extrabold text-base text-obsidian-900">Scan QRIS untuk Menyelesaikan Pesanan</h3>
+                <div class="text-[11px] text-obsidian-800/70">Kode Pesanan: <span class="font-mono font-bold">${orderId}</span></div>
+              </div>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-100 font-bold shrink-0">✕</button>
+            </div>
+            ${renderFakeQrisCard({ refId: orderId, amount: total, mdr, label: `Pesanan ${user.name.split(' ')[0]} • ${checkoutWilayah}` })}
+            <div class="text-center text-[11px] text-obsidian-800/70">Sisa waktu bayar simulasi: <span id="checkout-qris-timer" class="font-mono font-bold text-crimson-700">15:00</span></div>
+            <div class="flex gap-2">
+              <button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-cream-200 text-xs font-bold">Kembali</button>
+              <button onclick="finalizeOrder('${orderId}')" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold">✓ Simulasi: Saya Sudah Bayar</button>
+            </div>
+          </div>
+        `);
+        startQrisCountdown('checkout-qris-timer', 900);
+        return;
+      }
+      finalizeOrder(orderId);
+    }
+
+    function finalizeOrder(orderId) {
+      closeModal();
+      const user = getCurrentUser();
+      if (!user || state.cart.length === 0) return;
+      const subtotal = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const meatSub = state.cart.filter(c => !c.isAnimal).reduce((s, c) => s + c.price * c.qty, 0);
+      const ongkir = WILAYAH_ONGKIR[checkoutWilayah] || 15000;
+      const coinUsed = checkoutUseCoin ? Math.min(user.coins, subtotal + ongkir) : 0;
+      const total = Math.max(0, subtotal + ongkir - coinUsed);
+      const mdr = checkoutMethod === 'QRIS' && total > 500000 ? Math.round(total * 0.003) : 0;
+
+      state.cart.forEach(it => { const p = state.products.find(x => x.id === it.id); if (p) p.stock = Math.max(0, p.stock - it.qty); });
+      if (coinUsed > 0) {
+        user.coins -= coinUsed;
+        user.coinLogs.unshift({ id: 'K-' + Date.now().toString().slice(-4), date: '30 Des 2026', type: 'KELUAR', amount: coinUsed, note: 'Potongan belanja' });
+      }
+      const reward = Math.floor(meatSub * 0.01);
+      if (reward > 0) {
+        user.coins += reward;
+        user.coinLogs.unshift({ id: 'K-' + (Date.now() + 1).toString().slice(-4), date: '30 Des 2026', type: 'MASUK', amount: reward, note: 'Reward 1% belanja daging' });
+      }
+      state.orders.unshift({
+        id: orderId, userEmail: user.email, customerName: user.name, date: '30 Des 2026', address: checkoutWilayah,
+        items: JSON.parse(JSON.stringify(state.cart)), subtotal, ongkir, coinUsed, mdr, total, method: checkoutMethod, status: 'Diproses'
+      });
+      state.cart = []; checkoutUseCoin = false; saveState(); renderChrome();
+      showToast(`Pembayaran simulasi berhasil! Pesanan ${orderId} Diproses.`, 'success');
+      navigate('#/akun');
+    }
+
+    function sendCartWa() {
+      const sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const lines = state.cart.map(c => `- ${c.name} x${c.qty} = ${rp(c.price * c.qty)}`).join('\n');
+      const msg = `Halo DAmeat Shop, saya mau pesan untuk pengiriman ke ${checkoutWilayah}:\n${lines}\nTotal Produk: ${rp(sub)}`;
+      copyText(msg, 'Format Pesanan WA');
+      window.open(`https://wa.me/${state.settings.adminWa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 7 & 8: MASUK & DAFTAR (SINGLE LOGIN, AUTO-DETECT ROLE BY EMAIL)
+    // -------------------------------------------------------------------------
+    function renderMasuk() {
+      return `
+        <div class="max-w-md mx-auto px-4 py-10 sm:py-16">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-sm">
+            <div class="text-center mb-6">
+              <svg class="w-16 h-16 mx-auto mb-3 drop-shadow-sm"><use href="#dameat-logo" /></svg>
+              <h1 class="text-xl font-extrabold text-obsidian-900">Masuk ke DAmeat Shop</h1>
+              <p class="text-xs text-obsidian-800/70 mt-1">Gunakan email dan kata sandi akun Anda untuk melanjutkan.</p>
+            </div>
+            ${renderStorageWarningBanner()}
+            <div id="login-error" class="hidden mb-4 p-3 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-700 text-xs font-semibold"></div>
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">Email</label>
+                <input id="login-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:bg-white focus:border-crimson-700" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">Kata Sandi</label>
+                <div class="relative">
+                  <input id="login-password" type="password" required placeholder="Masukkan kata sandi" class="w-full pl-4 pr-24 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:bg-white focus:border-crimson-700" />
+                  <button id="login-pwd-btn" type="button" onclick="togglePasswordVisibility('login-password','login-pwd-btn')" class="absolute right-3 top-3 text-xs font-bold text-crimson-700 hover:underline">Lihat</button>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-extrabold text-sm shadow-md transition">Masuk</button>
+            </form>
+            <details class="mt-5 rounded-xl bg-cream-100 border border-cream-300 p-3 text-[11px] text-obsidian-800/80">
+              <summary class="font-bold cursor-pointer text-obsidian-900">Info Akun Uji Coba</summary>
+              <div class="mt-2 space-y-1 font-mono text-[10px]">
+                <div>• Pemilik: owner@dameat.id / OwnerDAmeat2026!</div>
+                <div>• Admin: admin@dameat.id / AdminDAmeat2026!</div>
+                <div>• Pembeli: andi@gmail.com / Andi1234</div>
+                <div>• Pembeli: siti@gmail.com / Siti1234</div>
+                <div>• Pembeli: budi@gmail.com / Budi1234</div>
+              </div>
+            </details>
+            <div class="mt-5 text-center text-xs text-obsidian-800/75">
+              Belum punya akun? <button onclick="navigate('#/daftar')" class="font-extrabold text-crimson-700 hover:underline ml-1">Daftar sekarang</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDaftar() {
+      return `
+        <div class="max-w-md mx-auto px-4 py-8 sm:py-12">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-sm">
+            <div class="text-center mb-5">
+              <svg class="w-14 h-14 mx-auto mb-2"><use href="#dameat-logo" /></svg>
+              <h1 class="text-xl font-extrabold text-obsidian-900">Daftar Akun Baru</h1>
+              <p class="text-xs text-obsidian-800/70 mt-1">Belanja daging segar Jabodetabek &amp; Pulau Jawa, patungan BBQ &amp; koin 1%.</p>
+            </div>
+            ${renderStorageWarningBanner()}
+            <div id="reg-error" class="hidden mb-4 p-3 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-700 text-xs font-semibold"></div>
+            <form onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+              <input id="reg-name" type="text" required placeholder="Nama Lengkap" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:border-crimson-700" />
+              <input id="reg-email" type="email" required placeholder="Email aktif (contoh: nama@gmail.com)" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:border-crimson-700" />
+              <input id="reg-wa" type="tel" placeholder="No. WhatsApp" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:border-crimson-700" />
+              <input id="reg-address" type="text" placeholder="Alamat Pengiriman (Jabodetabek / Pulau Jawa)" class="w-full px-4 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:border-crimson-700" />
+              <div>
+                <div class="relative">
+                  <input id="reg-password" type="password" required minlength="6" placeholder="Kata sandi (minimal 6 karakter)" class="w-full pl-4 pr-24 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:border-crimson-700" />
+                  <button id="reg-pwd-btn" type="button" onclick="togglePasswordVisibility('reg-password','reg-pwd-btn')" class="absolute right-3 top-2.5 text-xs font-bold text-crimson-700 hover:underline">Lihat</button>
+                </div>
+                <div class="text-[10px] text-obsidian-800/60 mt-1">Tips: klik "Lihat" agar tidak ada salah ketik huruf besar/kecil.</div>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-extrabold text-sm transition">Daftar Sekarang</button>
+            </form>
+            <div class="mt-5 text-center text-xs text-obsidian-800/75">
+              Sudah punya akun? <button onclick="navigate('#/masuk')" class="font-extrabold text-crimson-700 hover:underline">Masuk</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 9: AKUN PEMBELI
+    // -------------------------------------------------------------------------
+    function renderAkun() {
+      const user = getCurrentUser();
+      if (!user) return '';
+      const myOrders = state.orders.filter(o => o.userEmail === user.email);
+      const myQurbans = state.qurbanSavings.filter(q => q.userEmail === user.email);
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="bg-obsidian-900 text-white rounded-3xl p-5 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-gold-500 text-obsidian-900 font-extrabold text-lg flex items-center justify-center">${getInitials(user.name)}</div>
+              <div>
+                <h1 class="text-lg font-extrabold">${user.name}</h1>
+                <div class="text-xs text-cream-300">${user.email} • ${user.address}</div>
+                <div class="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-500 text-xs font-extrabold">🪙 ${user.coins.toLocaleString('id-ID')} Koin</div>
+              </div>
+            </div>
+            <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-crimson-700 border border-white/20 text-xs font-bold transition">Keluar</button>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+            ${[['pesanan', 'Pesanan Saya'], ['qurban', 'Tabungan Qurban'], ['koin', 'Riwayat Koin']].map(([id, lbl]) => `
+              <button onclick="akunTab='${id}'; renderPage();" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap border ${akunTab === id ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white text-obsidian-800 border-cream-300'}">${lbl}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            ${akunTab === 'pesanan' ? (myOrders.length === 0 ? `<div class="p-8 bg-white rounded-2xl border border-cream-300 text-center text-xs">Belum ada pesanan.</div>` : myOrders.map(o => `
+              <div class="bg-white rounded-2xl p-4 border border-cream-300 flex justify-between items-center gap-3 text-xs">
+                <div><div class="font-extrabold">${o.id} <span class="font-normal text-obsidian-800/60 ml-1">${o.date}</span></div><div class="text-obsidian-800/80 mt-0.5">${o.items.map(i => `${i.name} x${i.qty}`).join(', ')}</div></div>
+                <div class="text-right"><div class="font-extrabold text-crimson-700">${rp(o.total)}</div><span class="px-2 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[10px] font-bold">${o.status}</span></div>
+              </div>
+            `).join('')) : ''}
+            ${akunTab === 'qurban' ? (myQurbans.length === 0 ? `<div class="p-8 bg-white rounded-2xl border border-cream-300 text-center text-xs">Belum ada tabungan qurban.</div>` : myQurbans.map(q => `
+              <div class="bg-white rounded-2xl p-4 border border-cream-300 flex justify-between items-center text-xs">
+                <div><div class="font-extrabold">${q.packageName}</div><div class="text-crimson-700 font-bold">${rp(q.balance)} / ${rp(q.target)}</div></div>
+                <button onclick="navigate('#/qurban')" class="px-3 py-1.5 rounded-lg bg-crimson-700 text-white font-bold">Lihat</button>
+              </div>
+            `).join('')) : ''}
+            ${akunTab === 'koin' ? ((user.coinLogs || []).length === 0 ? `<div class="p-8 bg-white rounded-2xl border border-cream-300 text-center text-xs">Belum ada riwayat koin.</div>` : user.coinLogs.map(l => `
+              <div class="bg-white rounded-2xl p-4 border border-cream-300 flex justify-between items-center text-xs">
+                <div><div class="font-bold">${l.note}</div><div class="text-[10px] text-obsidian-800/60">${l.date}</div></div>
+                <span class="font-extrabold ${l.type === 'MASUK' ? 'text-emerald-700' : 'text-crimson-700'}">${l.type === 'MASUK' ? '+' : '-'}${l.amount}</span>
+              </div>
+            `).join('')) : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SHARED: KELOLA FOTO KATALOG & BANNER (PINTEREST / GOOGLE / UNSPLASH)
+    // -------------------------------------------------------------------------
+    function renderKelolaFotoSection() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl p-5 border border-cream-300 shadow-sm">
+            <h3 class="font-extrabold text-sm text-obsidian-900 mb-1">Banner Promosi Halaman Depan</h3>
+            <p class="text-[11px] text-obsidian-800/70 mb-4">Tempelkan URL gambar langsung dari Pinterest, Google Images, Unsplash, atau Pexels lalu klik Simpan.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${Object.entries(state.banners).map(([key, url]) => `
+                <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex gap-3 items-center">
+                  <img referrerpolicy="no-referrer" src="${url}" alt="${key}" onerror="handleImgError(this, '${key}')" class="w-20 h-14 object-cover rounded-lg shrink-0 bg-cream-200" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-crimson-700">${key}</div>
+                    <input id="banner-inp-${key}" type="url" value="${url}" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white border border-cream-300 text-[11px] font-mono" />
+                  </div>
+                  <button onclick="saveBannerUrl('${key}')" class="px-3 py-1.5 rounded-lg bg-obsidian-900 text-white text-[11px] font-bold shrink-0">Simpan</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-cream-300 shadow-sm">
+            <h3 class="font-extrabold text-sm text-obsidian-900 mb-1">Foto 13 Produk Katalog</h3>
+            <p class="text-[11px] text-obsidian-800/70 mb-4">Sumber foto bawaan: dokumentasi foto asli penelusuran web (Pexels, Unsplash, Wikimedia Commons, Kompas Food, dan katalog butcher/kuliner terkait).</p>
+            <div class="space-y-3">
+              ${state.products.map(p => `
+                <div class="p-3 rounded-xl bg-cream-100 border border-cream-300 flex flex-col sm:flex-row gap-3 sm:items-center">
+                  <img referrerpolicy="no-referrer" src="${p.image}" alt="${p.name}" onerror="handleImgError(this, '${p.name.replace(/'/g, '')}')" class="w-20 h-16 object-cover rounded-lg shrink-0 bg-cream-200" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-xs font-bold text-obsidian-900">${p.name}</div>
+                    <input id="pimg-inp-${p.id}" type="url" value="${p.image}" placeholder="https://..." class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white border border-cream-300 text-[11px] font-mono" />
+                  </div>
+                  <button onclick="saveProductImage(${p.id})" class="px-3.5 py-2 rounded-lg bg-crimson-700 text-white text-xs font-bold shrink-0">Simpan URL</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveBannerUrl(key) {
+      const val = (document.getElementById(`banner-inp-${key}`)?.value || '').trim();
+      if (!val) return;
+      state.banners[key] = val;
+      saveState();
+      renderPage();
+      showToast(`Banner "${key}" berhasil diperbarui!`, 'success');
+    }
+
+    function saveProductImage(id) {
+      const val = (document.getElementById(`pimg-inp-${id}`)?.value || '').trim();
+      const p = state.products.find(x => x.id === id);
+      if (!p || !val) return;
+      p.image = val;
+      saveState();
+      renderPage();
+      showToast(`Foto "${p.name}" berhasil diperbarui!`, 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 10: PANEL ADMIN OPERASIONAL
+    // -------------------------------------------------------------------------
+    function renderAdmin() {
+      const urgentSkus = state.products.filter(p => !p.isAnimal && (p.stock / p.avg) < 5);
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-crimson-100 text-crimson-700 text-[10px] font-extrabold uppercase">Panel Admin Operasional</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Pesanan, Restock AI &amp; Kelola Foto</h1>
+            </div>
+            <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-white border border-cream-300 text-xs font-bold text-crimson-700">Keluar</button>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-5">
+            ${[['pesanan', 'Kelola Pesanan'], ['stok', `Restock AI (${urgentSkus.length})`], ['qurban', 'Setoran Qurban'], ['foto', 'Kelola Foto Katalog']].map(([id, l]) => `
+              <button onclick="adminTab='${id}'; renderPage();" class="px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap ${adminTab === id ? 'bg-obsidian-900 text-white border-obsidian-900' : 'bg-white border-cream-300'}">${l}</button>
+            `).join('')}
+          </div>
+
+          ${adminTab === 'pesanan' ? `
+            <div class="space-y-3">
+              ${state.orders.map((o, idx) => `
+                <div class="bg-white p-4 rounded-2xl border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div>
+                    <div class="font-extrabold">${o.id} — ${o.customerName}</div>
+                    <div class="text-obsidian-800/70">${o.items.map(i => `${i.name} x${i.qty}`).join(', ')} • ${rp(o.total)}</div>
+                  </div>
+                  <select onchange="state.orders[${idx}].status=this.value; saveState(); showToast('Status pesanan diperbarui.','success');" class="px-3 py-1.5 rounded-xl bg-cream-100 border border-cream-300 font-bold">
+                    ${['Menunggu Patungan', 'Menunggu Bayar', 'Diproses', 'Dikirim', 'Selesai'].map(st => `<option ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${adminTab === 'stok' ? `
+            <div class="bg-white rounded-2xl border border-cream-300 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-obsidian-900 text-white"><tr><th class="p-3">Produk</th><th class="p-3">Stok</th><th class="p-3">Estimasi Habis</th><th class="p-3">Aksi</th></tr></thead>
+                <tbody class="divide-y divide-cream-200">
+                  ${state.products.map(p => {
+                    const days = p.isAnimal ? '-' : (p.stock / p.avg).toFixed(1) + ' hari';
+                    const urgent = !p.isAnimal && (p.stock / p.avg) < 5;
+                    return `
+                      <tr class="${urgent ? 'bg-crimson-50/70' : ''}">
+                        <td class="p-3 font-bold">${p.name}</td>
+                        <td class="p-3">${p.stock}</td>
+                        <td class="p-3">${days} ${urgent ? `<span class="ml-1 px-2 py-0.5 rounded bg-crimson-700 text-white text-[10px] font-bold">PESAN ULANG</span>` : ''}</td>
+                        <td class="p-3"><button onclick="addStock(${p.id})" class="px-3 py-1 rounded-lg bg-obsidian-900 text-white font-bold">+10 Stok</button></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          ${adminTab === 'qurban' ? `
+            <div class="space-y-3">
+              ${state.qurbanSavings.map(q => `
+                <div class="bg-white p-4 rounded-2xl border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div><div class="font-extrabold">${q.id} — ${q.name} (${q.packageName})</div><div class="text-crimson-700 font-bold">Saldo Escrow: ${rp(q.balance)} / ${rp(q.target)}</div></div>
+                  <button onclick="showToast('Mutasi setoran Qurban terverifikasi.','success');" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-bold">Verifikasi Mutasi</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${adminTab === 'foto' ? renderKelolaFotoSection() : ''}
+        </div>
+      `;
+    }
+
+    function addStock(id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) { p.stock += 10; saveState(); renderPage(); showToast(`+10 stok ditambahkan untuk ${p.name}.`, 'success'); }
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 11: PANEL PEMILIK / OWNER
+    // -------------------------------------------------------------------------
+    function renderPemilik() {
+      const omzet = state.orders.filter(o => ['Diproses', 'Dikirim', 'Selesai'].includes(o.status)).reduce((s, o) => s + o.subtotal, 0);
+      const escrow = state.qurbanSavings.reduce((s, q) => s + q.balance, 0);
+      const urgentCount = state.products.filter(p => !p.isAnimal && (p.stock / p.avg) < 5).length;
+      const avgMargin = (state.products.reduce((s, p) => s + ((p.price - p.hpp) / p.price) * 100, 0) / state.products.length).toFixed(1);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[10px] font-extrabold uppercase">Eksklusif Pemilik / Owner</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Dashboard Keuangan, Foto &amp; Kontrol Akses</h1>
+            </div>
+            <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-white border border-cream-300 text-xs font-bold text-crimson-700">Keluar</button>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-5">
+            ${[['keuangan', 'Keuangan & Escrow'], ['produk', 'Editor Harga & HPP'], ['foto', 'Kelola Foto Katalog'], ['akses', 'Whitelist Admin & Backup']].map(([id, l]) => `
+              <button onclick="ownerTab='${id}'; renderPage();" class="px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap ${ownerTab === id ? 'bg-crimson-700 text-white border-crimson-700' : 'bg-white border-cream-300'}">${l}</button>
+            `).join('')}
+          </div>
+
+          ${ownerTab === 'keuangan' ? `
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+              <div class="bg-white p-4 rounded-2xl border border-cream-300"><div class="text-xs text-obsidian-800/70">Omzet Diakui</div><div class="text-lg sm:text-xl font-extrabold mt-1">${rp(omzet)}</div></div>
+              <div class="bg-crimson-50 p-4 rounded-2xl border border-crimson-200"><div class="text-xs text-crimson-700">Escrow Qurban (Terpisah)</div><div class="text-lg sm:text-xl font-extrabold text-crimson-700 mt-1">${rp(escrow)}</div></div>
+              <div class="bg-gold-50 p-4 rounded-2xl border border-gold-500/40"><div class="text-xs text-gold-600">Rata-rata Margin Kotor</div><div class="text-lg sm:text-xl font-extrabold text-gold-600 mt-1">${avgMargin}%</div></div>
+              <div class="bg-white p-4 rounded-2xl border border-cream-300"><div class="text-xs text-obsidian-800/70">BEP Daging / Bln</div><div class="text-sm sm:text-base font-extrabold mt-1">Rp5.025.858</div><div class="text-[10px] text-crimson-700 font-bold">${urgentCount} SKU Kritis</div></div>
+            </div>
+          ` : ''}
+
+          ${ownerTab === 'produk' ? `
+            <div class="bg-white rounded-2xl border border-cream-300 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-obsidian-900 text-white"><tr><th class="p-3">Produk</th><th class="p-3">HPP (Rp)</th><th class="p-3">Harga Jual (Rp)</th><th class="p-3">Margin</th><th class="p-3">Simpan</th></tr></thead>
+                <tbody class="divide-y divide-cream-200">
+                  ${state.products.map(p => `
+                    <tr>
+                      <td class="p-3 font-bold">${p.name}</td>
+                      <td class="p-3"><input id="hpp-${p.id}" type="number" value="${p.hpp}" class="w-28 px-2 py-1 rounded bg-cream-100 border border-cream-300" /></td>
+                      <td class="p-3"><input id="prc-${p.id}" type="number" value="${p.price}" class="w-28 px-2 py-1 rounded bg-cream-100 border border-cream-300" /></td>
+                      <td class="p-3 font-bold text-emerald-700">${(((p.price - p.hpp) / p.price) * 100).toFixed(1)}%</td>
+                      <td class="p-3"><button onclick="saveProductPrice(${p.id})" class="px-3 py-1 rounded-lg bg-crimson-700 text-white font-bold">Simpan</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          ${ownerTab === 'foto' ? renderKelolaFotoSection() : ''}
+
+          ${ownerTab === 'akses' ? `
+            ${renderStorageWarningBanner()}
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-cream-300 space-y-4">
+                  <div>
+                    <h2 class="font-extrabold text-sm">Kelola Admin Operasional</h2>
+                    <p class="text-[11px] text-obsidian-800/70 mt-0.5">Tambahkan admin baru lengkap dengan kata sandi, atau promosikan email pembeli yang sudah ada. Menghapus admin otomatis menurunkan rolenya ke Pembeli.</p>
+                  </div>
+                  <div class="space-y-1.5 text-xs">
+                    ${state.adminEmails.length === 0 ? `<div class="p-3 rounded-xl bg-cream-100 text-obsidian-800/60 text-center">Belum ada email Admin terdaftar.</div>` : state.adminEmails.map(em => {
+                      const u = state.users.find(x => x.email.toLowerCase() === em.toLowerCase());
+                      return `
+                        <div class="flex justify-between items-center gap-2 p-2.5 rounded-xl bg-cream-100 border border-cream-200">
+                          <div class="min-w-0">
+                            <div class="font-mono font-bold truncate">${escapeHtml(em)}</div>
+                            <div class="text-[10px] ${u ? 'text-emerald-700' : 'text-amber-700'} font-semibold">
+                              ${u ? `${escapeHtml(u.name)} • Password aktif` : 'Belum punya akun/password — isi form di bawah'}
+                            </div>
+                          </div>
+                          <button onclick="removeAdminEmail('${escapeHtml(em)}')" class="px-2.5 py-1 rounded-lg bg-white border border-crimson-200 text-crimson-700 font-bold text-[11px] shrink-0">Hapus</button>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  <form onsubmit="createOrPromoteAdmin(event)" class="pt-3 border-t border-cream-200 space-y-2.5">
+                    <div class="text-xs font-extrabold text-obsidian-900">+ Buat / Promosikan Akun Admin</div>
+                    <input id="new-admin-name" type="text" placeholder="Nama Admin (opsional jika email sudah ada)" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs" />
+                    <input id="new-admin-email" type="email" required placeholder="staf@dameat.id atau staf@gmail.com" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs" />
+                    <input id="new-admin-wa" type="tel" placeholder="No. WhatsApp (opsional)" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs" />
+                    <div class="relative">
+                      <input id="new-admin-pwd" type="password" placeholder="Kata sandi (wajib min. 6 karakter untuk akun baru)" class="w-full pl-3 pr-24 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs" />
+                      <button id="new-admin-pwd-btn" type="button" onclick="togglePasswordVisibility('new-admin-pwd','new-admin-pwd-btn')" class="absolute right-3 top-2 text-[11px] font-bold text-crimson-700 hover:underline">Lihat</button>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-extrabold">Simpan &amp; Aktifkan Admin</button>
+                  </form>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-cream-300 space-y-3 h-fit">
+                  <h2 class="font-extrabold text-sm">Pengaturan WA, Backup &amp; Reset</h2>
+                  <div>
+                    <label class="block text-[11px] font-bold mb-1">Nomor WhatsApp Admin</label>
+                    <div class="flex gap-2">
+                      <input id="owner-wa-inp" type="text" value="${escapeHtml(state.settings.adminWa)}" class="flex-1 px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-mono" />
+                      <button onclick="state.settings.adminWa=document.getElementById('owner-wa-inp').value.trim(); saveState(); showToast('Nomor WA Admin disimpan.','success');" class="px-3 py-2 rounded-xl bg-obsidian-900 text-white text-xs font-bold">Simpan</button>
+                    </div>
+                  </div>
+                  <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl bg-obsidian-900 text-white text-xs font-bold">⬇ Export Backup JSON</button>
+                  <button onclick="exportProductsCsv()" class="w-full py-2.5 rounded-xl bg-cream-200 text-obsidian-900 text-xs font-bold">⬇ Export Katalog CSV</button>
+                  <button onclick="openResetDemoModal()" class="w-full py-2.5 rounded-xl border border-crimson-200 text-crimson-700 hover:bg-crimson-50 text-xs font-bold">Reset Data Demo</button>
+                </div>
+              </div>
+
+              <div class="bg-white p-5 rounded-2xl border border-cream-300">
+                <h2 class="font-extrabold text-sm mb-2">Daftar Semua Akun Terdaftar (${state.users.length})</h2>
+                <p class="text-[11px] text-obsidian-800/70 mb-3">Ringkasan role otomatis yang terdeteksi saat pengguna login lewat satu halaman Masuk.</p>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-cream-200 text-obsidian-900">
+                      <tr><th class="p-2.5 rounded-tl-xl">Nama</th><th class="p-2.5">Email</th><th class="p-2.5">Role Terdeteksi</th><th class="p-2.5 rounded-tr-xl">WhatsApp</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-cream-200">
+                      ${state.users.map(u => {
+                        const r = detectRoleByEmail(u.email);
+                        const rCls = r === 'owner' ? 'bg-gold-100 text-gold-600' : r === 'admin' ? 'bg-crimson-100 text-crimson-700' : 'bg-emerald-100 text-emerald-800';
+                        return `
+                          <tr>
+                            <td class="p-2.5 font-bold">${escapeHtml(u.name)}</td>
+                            <td class="p-2.5 font-mono text-[11px]">${escapeHtml(u.email)}</td>
+                            <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${rCls}">${r}</span></td>
+                            <td class="p-2.5 text-[11px]">${escapeHtml(u.wa || '-')}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function saveProductPrice(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.hpp = Number(document.getElementById(`hpp-${id}`).value) || p.hpp;
+      p.price = Number(document.getElementById(`prc-${id}`).value) || p.price;
+      saveState(); renderPage(); showToast(`Harga & HPP ${p.name} diperbarui.`, 'success');
+    }
+
+    function createOrPromoteAdmin(e) {
+      e.preventDefault();
+      const name = (document.getElementById('new-admin-name').value || '').trim();
+      const em = (document.getElementById('new-admin-email').value || '').trim().toLowerCase();
+      const wa = (document.getElementById('new-admin-wa').value || '').trim();
+      const pwd = (document.getElementById('new-admin-pwd').value || '').trim();
+
+      if (!em) return showToast('Masukkan email admin terlebih dahulu.', 'error');
+      if (state.ownerEmails.map(x => x.toLowerCase()).includes(em)) {
+        return showToast('Email Pemilik tidak dapat diubah menjadi Admin.', 'error');
+      }
+
+      const existing = state.users.find(u => u.email.toLowerCase() === em);
+      if (existing) {
+        if (pwd && pwd.length < 6) {
+          return showToast('Kata sandi minimal 6 karakter.', 'error');
+        }
+        existing.role = 'admin';
+        if (name) existing.name = name;
+        if (wa) existing.wa = wa;
+        if (pwd) existing.passwordHash = hashPassword(pwd);
+        if (!state.adminEmails.map(x => x.toLowerCase()).includes(em)) {
+          state.adminEmails.push(em);
+        }
+        saveState();
+        renderPage();
+        showToast(`${em} diaktifkan sebagai Admin${pwd ? ' & kata sandi diperbarui' : ''}.`, 'success');
+      } else {
+        if (pwd.length < 6) {
+          return showToast('Akun admin baru wajib memiliki kata sandi minimal 6 karakter.', 'error');
+        }
+        state.users.push({
+          email: em,
+          passwordHash: hashPassword(pwd),
+          name: name || 'Admin Operasional',
+          role: 'admin',
+          wa: wa || '-',
+          address: 'Jabodetabek',
+          coins: 0,
+          coinLogs: []
+        });
+        if (!state.adminEmails.map(x => x.toLowerCase()).includes(em)) {
+          state.adminEmails.push(em);
+        }
+        saveState();
+        renderPage();
+        showToast(`Akun Admin baru (${em}) berhasil dibuat & siap login!`, 'success');
+      }
+    }
+
+    function removeAdminEmail(email) {
+      const em = (email || '').trim().toLowerCase();
+      state.adminEmails = state.adminEmails.filter(x => x.toLowerCase() !== em);
+      const user = state.users.find(u => u.email.toLowerCase() === em);
+      if (user && user.role === 'admin') {
+        user.role = 'pembeli';
+      }
+      saveState();
+      renderPage();
+      showToast(`Akses Admin ${em} dicabut dan rolenya diturunkan ke Pembeli.`, 'info');
+    }
+
+    function openResetDemoModal() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex justify-between items-center border-b border-cream-200 pb-2">
+            <h3 class="font-extrabold text-base text-crimson-700">Konfirmasi Reset Data Demo</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cream-100 font-bold">✕</button>
+          </div>
+          <p class="text-xs sm:text-sm text-obsidian-800/80 leading-relaxed">
+            Menyetel ulang data demo akan <strong>menghapus seluruh akun baru yang didaftarkan</strong>, pesanan baru, dan perubahan harga/foto lokal, lalu mengembalikannya ke data awal (5 akun bawaan). Lanjutkan?
+          </p>
+          <div class="flex gap-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-cream-200 text-xs font-bold">Batal</button>
+            <button onclick="performResetDemo()" class="flex-1 py-2.5 rounded-xl bg-crimson-700 text-white text-xs font-extrabold">Ya, Reset Data Demo</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function performResetDemo() {
+      closeModal();
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      state = getSeedState();
+      saveState();
+      renderChrome();
+      navigate('#/beranda');
+      showToast('Data demo berhasil di-reset ke bawaan awal.', 'info');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'backup_dameat_shop_v6.json'; a.click();
+      showToast('Backup JSON berhasil diunduh.', 'success');
+    }
+
+    function exportProductsCsv() {
+      const header = 'ID,Produk,Kategori,HPP,HargaJual,Stok\n';
+      const rows = state.products.map(p => `${p.id},"${p.name}",${p.category},${p.hpp},${p.price},${p.stock}`).join('\n');
+      const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'katalog_dameat_shop.csv'; a.click();
+      showToast('Export CSV berhasil diunduh.', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE 12: TENTANG KAMI
+    // -------------------------------------------------------------------------
+    function renderTentang() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+          <div class="bg-white rounded-3xl p-6 border border-cream-300 shadow-sm">
+            <h1 class="text-xl sm:text-2xl font-extrabold mb-2">Tentang DAmeat Shop</h1>
+            <p class="text-xs sm:text-sm text-obsidian-800/80 leading-relaxed">
+              DAmeat Shop adalah platform daging segar, paket BBQ, dan tabungan qurban dengan rantai pasok dingin (cold-chain) yang menjangkau <strong>Jabodetabek dan Pulau Jawa</strong>. Seluruh produk berasal dari mitra peternak terpercaya dan diproses higienis bersama mitra RPH tepercaya.
+            </p>
+            <div class="mt-3 text-xs font-bold text-crimson-700">
+              Program Studi Bisnis Digital — ITSB (Institut Teknologi Sains Bandung), 2026
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-cream-300 shadow-sm">
+            <h2 class="font-extrabold text-sm mb-3">Keunggulan &amp; Kepatuhan Regulasi</h2>
+            <ul class="text-xs sm:text-sm space-y-2 text-obsidian-800/80">
+              <li>• <strong>Jangkauan Cold-Chain:</strong> Melayani Jakarta, Bekasi &amp; Cikarang, Depok, Tangerang, Bogor, Bandung, Cirebon, Semarang, Yogyakarta, hingga Surabaya &amp; Malang.</li>
+              <li>• <strong>Rantai Pasok Higienis &amp; Halal:</strong> Mengambil daging dari mitra RPH bersertifikat halal dan berproses memenuhi sertifikasi halal sesuai regulasi.</li>
+              <li>• <strong>Hewan Qurban (Permentan 114/2014):</strong> Sehat dan cukup umur (kambing &gt; 1 tahun).</li>
+              <li>• <strong>UU PDP No. 27/2022:</strong> Data pribadi pelanggan tidak dimasukkan ke asisten AI.</li>
+              <li>• <strong>UU Perlindungan Konsumen No. 8/1999:</strong> Transparansi berat, tanggal kemas, harga, dan cara simpan.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('DOMContentLoaded', handleRouteChange);
+  </script>
+</body>
+</html>
